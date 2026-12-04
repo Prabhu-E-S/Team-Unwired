@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Inter:wght@400;500;700&family=Marko+One&display=swap");
+@import "tailwindcss";
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body { margin: 0; background: #070707; color: #fff; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.desktop-page { position: relative; display: block; width: 100%; overflow: hidden; }
+.desktop-hero { position: relative; z-index: 1; height: 100dvh; overflow: hidden; background: #070707; }
+.hero-art { position: absolute; left: calc(50% - 720px); top: calc(50% - 429.5px); width: 1440px; height: 859px; overflow: hidden; transform-origin: center center; font-family: Inter, Arial, sans-serif; }
+.hero-header { position: absolute; z-index: 30; top: 40px; left: 50%; display: flex; align-items: flex-start; justify-content: space-between; width: min(100%, 1440px); padding: 0 100px 0 62px; transform: translateX(-50%); }
+.hero-logo { display: block; width: 156px; height: 88px; margin-top: 9px; object-fit: contain; }
+.desktop-canvas { position: absolute; left: calc(50% - 720px); top: 0; width: 1440px; height: 2629px; transform-origin: top center; overflow: hidden; background: #070707; font-family: Inter, Arial, sans-serif; }
+.desktop-nav { display: flex; align-items: center; justify-content: space-between; width: 581px; gap: 9px; color: rgba(255,255,255,.9); font-family: "EB Garamond", Georgia, serif; font-size: 24px; font-weight: 600; white-space: nowrap; }
+.desktop-nav a { line-height: 31px; }
+.projects-heading { position: absolute; left: 471px; top: 114px; margin: 0; font-family: "Robot Heroes", "Arial Black", sans-serif; font-size: 24px; font-weight: 400; white-space: nowrap; opacity: .77; letter-spacing: .05em; }
+.sponsors-heading { position: absolute; left: 351px; top: 0; width: 729px; height: 75px; margin: 0; color: rgba(255,246,246,.61); font-family: "Marko One", Georgia, serif; font-size: 64px; font-weight: 400; line-height: 1.208; white-space: nowrap; }
+.contact-block h2 { margin: 0 0 25px; font-weight: 700; }
+.contact-block p { margin: 0; }
+.desktop-contact { position: absolute; font-size: 24px; line-height: normal; }
+.desktop-contact h2 { font-size: 32px; line-height: normal; }
+.team-contact { left: 108px; top: 129px; width: 307px; }
+.info-contact { left: 526px; top: 119px; width: 271px; }
+.address-contact { left: 868px; top: 119px; width: 260px; }
+.mobile-page { display: none; }
+
+@media (min-width: 700px) and (max-width: 1050px) {
+  .hero-header { top: 24px; padding: 0 28px; gap: 20px; }
+  .hero-logo { width: 120px; height: 68px; margin-top: 4px; }
+  .desktop-nav { width: auto; gap: 12px; font-size: clamp(16px, 1.9vw, 20px); }
+}
+
+@media (max-width: 699px) {
+  .desktop-page { display: none; }
+  .mobile-page { display: block; overflow: hidden; font-family: Inter, Arial, sans-serif; }
+  .mobile-hero { position: relative; height: 100dvh; min-height: 0; padding: 16px 18px; overflow: hidden; background: #070707; }
+  .mobile-nav { position: relative; z-index: 20; display: flex; gap: 16px; overflow-x: auto; margin-top: 10px; padding-bottom: 8px; font-family: "EB Garamond", Georgia, serif; font-size: 17px; white-space: nowrap; scrollbar-width: none; }
+  .mobile-nav::-webkit-scrollbar { display: none; }
+  .mobile-team { overflow: hidden; }
+  .mobile-team img { display: block; width: 100%; min-height: 180px; object-fit: cover; }
+  .mobile-projects { padding: 36px 20px 44px; text-align: center; background: #070707; }
+  .mobile-projects h2 { margin: 0 0 24px; font-size: 17px; letter-spacing: .06em; }
+  .mobile-projects img { display: block; width: 100%; }
+  .mobile-projects p { margin: 28px 0 0; color: #7d9bcc; font-size: 14px; }
+  .mobile-sponsors { padding: 38px 18px 52px; background: #070707 url('/assets/grid.png') center / 450px auto; }
+  .mobile-sponsors h2 { margin: 0 0 32px; color: rgba(255,246,246,.7); font-family: "Marko One", Georgia, serif; font-size: clamp(21px, 6.2vw, 30px); font-weight: 400; text-align: center; }
+  .mobile-sponsors > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: 22px 16px; }
+  .mobile-sponsors > div img { display: block; width: 100%; max-height: 100px; object-fit: contain; }
+  .mobile-footer { padding: 46px 24px 24px; background: #171515; }
+  .mobile-footer .contact-block { margin-bottom: 34px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+  .mobile-footer .contact-block h2 { margin-bottom: 12px; font-size: 22px; }
+  .mobile-footer-end { margin-top: 42px; padding-top: 20px; border-top: 1px solid #777; }
+  .mobile-footer-end p { font-size: 11px; }
+  .mobile-footer-end > div { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+  .mobile-footer-end img { width: 28px; height: 28px; object-fit: contain; }
+}
