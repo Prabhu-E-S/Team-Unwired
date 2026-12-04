@@ -1,0 +1,304 @@
+.calendar {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  overflow: clip;
+  padding-block: clamp(28px, 3vw, 58px) clamp(24px, 2vw, 40px);
+  color-scheme: dark;
+  background: #000;
+  color: var(--garage-metal);
+  font-family: Inter, Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 var(--garage-gutter) clamp(24px, 2.25cqw, 44px);
+}
+
+.header h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: clamp(23px, 2.8cqw, 50px);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+
+.clock {
+  position: relative;
+  display: grid;
+  flex: none;
+  gap: 5px;
+  min-width: clamp(180px, 17.5cqw, 280px);
+  padding: 9px 15px 10px;
+  border: 1px solid var(--garage-border);
+  border-left: 3px solid var(--garage-red);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  background: #181916;
+  font-family: var(--garage-mono);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.clockLabel {
+  color: var(--garage-muted);
+  font-size: clamp(9px, .76cqw, 12px);
+  font-weight: 600;
+  letter-spacing: .07em;
+}
+
+.clockFace {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.clockFace > svg {
+  flex: none;
+  width: clamp(17px, 1.65cqw, 25px);
+  height: auto;
+  color: var(--garage-red);
+}
+
+.finished {
+  font-size: clamp(13px, 1.25cqw, 20px);
+  line-height: 1.15;
+}
+
+.digits {
+  display: flex;
+  gap: 3px;
+  font-size: clamp(13px, 1.45cqw, 24px);
+  line-height: 1;
+}
+
+.digits > span {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 2.1em;
+  padding: .24em .22em;
+  background: #080908;
+}
+
+.digits abbr {
+  color: var(--garage-muted);
+  font-size: .48em;
+  text-decoration: none;
+}
+
+.carousel {
+  --caption-height: clamp(76px, 6cqw, 105px);
+  --drawing-height: clamp(224px, 23cqw, 430px);
+  touch-action: pan-y pinch-zoom;
+}
+
+.stage {
+  position: relative;
+  height: calc(var(--caption-height) + var(--drawing-height) + 2px);
+}
+
+.card {
+  --slide: 560ms cubic-bezier(.22, .68, .15, 1);
+  --y: clamp(25px, 4.4cqw, 86px);
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 25.1cqw;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: translate(var(--x), var(--y));
+  transition: transform var(--slide), width var(--slide);
+}
+
+.card[data-slot="offLeft"] { --x: -48cqw; }
+.card[data-slot="farLeft"] { --x: -21.1cqw; }
+.card[data-slot="previous"] { --x: 5.4cqw; }
+.card[data-slot="current"] { --y: 0px; --x: 32cqw; width: 36cqw; }
+.card:is([data-slot="next"], [data-slot="farRight"], [data-slot="offRight"]) {
+  --y: clamp(32px, 5.65cqw, 112px);
+}
+.card[data-slot="next"] { --x: 69.3cqw; }
+.card[data-slot="farRight"] { --x: 95.9cqw; }
+.card[data-slot="offRight"] { --x: 122.5cqw; }
+
+.cardFace {
+  --edge: var(--garage-border);
+  display: block;
+  padding: 1px;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  background: var(--edge);
+}
+.card[data-slot="current"] .cardFace { --edge: #a24b3e; }
+
+.caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(6px, 1cqw, 16px);
+  height: var(--caption-height);
+  padding: 7px clamp(8px, 1.16cqw, 22px);
+  border-bottom: 1px solid #383934;
+  background: #171815;
+}
+
+.caption img {
+  width: clamp(20px, 2.12cqw, 36px);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
+}
+
+.caption > span:nth-child(2) { display: grid; gap: 4px; }
+.dates {
+  color: var(--garage-muted);
+  font: 650 clamp(9px, .82cqw, 14px)/1.16 var(--garage-mono);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.caption strong {
+  font-size: clamp(13px, 1.36cqw, 25px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+.round {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 5px 7px;
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  background: #32332e;
+  color: var(--garage-metal);
+  font: 650 clamp(8px, .58cqw, 11px)/1 var(--garage-mono);
+  text-transform: uppercase;
+}
+.round b { font-size: clamp(17px, 1.7cqw, 30px); letter-spacing: -.07em; }
+.card[data-slot="current"] .round { background: var(--garage-red); color: var(--garage-ink); }
+
+.panel {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 4px;
+  height: calc(.72 * var(--drawing-height));
+  padding: clamp(10px, 1.13cqw, 22px);
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgb(201 193 165 / .065) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgb(201 193 165 / .065) 23px 24px),
+    #10110f;
+  transition: height var(--slide);
+}
+
+.card[data-slot="current"] .panel { height: var(--drawing-height); }
+.card:is([data-slot="next"], [data-slot="farRight"], [data-slot="offRight"]) .panel {
+  height: calc(.65 * var(--drawing-height));
+}
+
+.car {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  opacity: .7;
+  transition: transform 320ms var(--garage-ease), opacity 250ms;
+}
+
+.card[data-slot="current"] .car { opacity: 1; }
+
+.circuit {
+  overflow: hidden;
+  padding-inline-start: 8px;
+  border-inline-start: 2px solid #62635a;
+  color: #cfcdc1;
+  font: 600 clamp(9px, .84cqw, 14px)/1.2 var(--garage-mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card[data-slot="current"] .circuit { border-color: var(--garage-red); }
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 36cqw;
+  margin: clamp(12px, 1.15cqw, 22px) auto 0;
+}
+
+.controls { display: flex; gap: 5px; }
+.direction { display: none; }
+.playback[data-paused="true"] { color: var(--garage-red); }
+
+.detail {
+  position: fixed;
+  inset: 0;
+  width: min(460px, calc(100vw - 32px));
+  max-height: 85dvh;
+  margin: auto;
+  padding: 24px;
+  border: 1px solid var(--garage-border);
+  border-top: 3px solid var(--garage-red);
+  border-radius: 0 12px 0 0;
+  color: var(--garage-metal);
+  background: #151613;
+}
+.detail::backdrop { background: rgb(0 0 0 / .74); }
+.detail form { float: right; }
+.detail .dates { padding: 10px 0; color: #c4c1b8; font-size: 12px; }
+.detail h3 { clear: both; margin: 12px 0 4px; font-size: 30px; line-height: 1.1; font-weight: 700; }
+.detail dl { display: grid; gap: 4px; margin: 14px 0 22px; padding-block: 8px; border-block: 1px solid var(--garage-border); }
+.detail dt { margin-top: 8px; color: var(--garage-muted); font: 650 11px/1.2 var(--garage-mono); text-transform: uppercase; letter-spacing: .06em; }
+.detail dd { padding-bottom: 4px; }
+
+@media (min-width: 1200px) {
+  .direction { display: inline; }
+}
+
+@media (hover: hover) {
+  .card:hover .cardFace { --edge: var(--garage-red); }
+  .card:hover .car { transform: translateX(2%); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .header { flex-wrap: wrap; align-items: center; }
+  .carousel { --caption-height: 76px; --drawing-height: clamp(154px, 58cqw, 370px); }
+  .card[data-slot] { --y: 34px; width: 56cqw; }
+  .card[data-slot="current"] { --y: 0px; --x: 10cqw; width: 80cqw; }
+  .card[data-slot="previous"] { --x: -51cqw; }
+  .card[data-slot="next"] { --x: 95cqw; }
+  .card[data-slot="farLeft"], .card[data-slot="offLeft"] { --x: -112cqw; }
+  .card[data-slot="farRight"], .card[data-slot="offRight"] { --x: 156cqw; }
+  .caption { padding-inline: 10px; }
+  .caption strong { font-size: 16px; }
+  .caption img { width: 24px; }
+  .round { padding-inline: 6px; }
+  .actions { width: auto; margin-inline: var(--garage-gutter); }
+}
+
+@media (max-width: 380px) {
+  .discover {
+    gap: 5px;
+    padding-inline: 8px;
+    font-size: 10px;
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .panel, .car { transition: none; }
+  .card:hover .car { transform: none; }
+  .actions .playback { display: none; }
+}
