@@ -67,31 +67,24 @@
   color: var(--garage-red);
 }
 
-.finished {
-  font-size: clamp(13px, 1.25cqw, 20px);
+.clockEvent {
+  font-size: clamp(13px, 1.05cqw, 18px);
   line-height: 1.15;
 }
 
-.digits {
-  display: flex;
-  gap: 3px;
-  font-size: clamp(13px, 1.45cqw, 24px);
-  line-height: 1;
-}
-
-.digits > span {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  min-width: 2.1em;
-  padding: .24em .22em;
+.clockDays {
+  flex: none;
+  margin-inline-start: auto;
+  padding: 5px 7px;
   background: #080908;
+  color: var(--garage-muted);
+  font-size: 10px;
+  white-space: nowrap;
 }
 
-.digits abbr {
-  color: var(--garage-muted);
-  font-size: .48em;
-  text-decoration: none;
+.clockDays b {
+  color: var(--garage-metal);
+  font-size: 15px;
 }
 
 .carousel {
@@ -118,16 +111,24 @@
   transition: transform var(--slide), width var(--slide);
 }
 
-.card[data-slot="offLeft"] { --x: -48cqw; }
 .card[data-slot="farLeft"] { --x: -21.1cqw; }
 .card[data-slot="previous"] { --x: 5.4cqw; }
 .card[data-slot="current"] { --y: 0px; --x: 32cqw; width: 36cqw; }
-.card:is([data-slot="next"], [data-slot="farRight"], [data-slot="offRight"]) {
+.card:is([data-slot="next"], [data-slot="farRight"]) {
   --y: clamp(32px, 5.65cqw, 112px);
 }
 .card[data-slot="next"] { --x: 69.3cqw; }
 .card[data-slot="farRight"] { --x: 95.9cqw; }
-.card[data-slot="offRight"] { --x: 122.5cqw; }
+
+@media (min-width: 901px) {
+  /* Keep all three events on screen when the first or last card is selected. */
+  .stage[data-active="0"] .card[data-slot="current"],
+  .stage[data-active="2"] .card[data-slot="farLeft"] { --x: 5.4cqw; }
+  .stage[data-active="0"] .card[data-slot="next"] { --x: 42.65cqw; }
+  .stage[data-active="0"] .card[data-slot="farRight"] { --x: 69.3cqw; }
+  .stage[data-active="2"] .card[data-slot="previous"] { --x: 32cqw; }
+  .stage[data-active="2"] .card[data-slot="current"] { --x: 58.6cqw; }
+}
 
 .cardFace {
   --edge: var(--garage-border);
@@ -139,25 +140,17 @@
 .card[data-slot="current"] .cardFace { --edge: #a24b3e; }
 
 .caption {
+  --caption-font-size: clamp(13px, 1.36cqw, 25px);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: clamp(6px, 1cqw, 16px);
-  height: var(--caption-height);
-  padding: 7px clamp(8px, 1.16cqw, 22px);
+  min-height: var(--caption-height);
+  padding: 10px clamp(8px, 1.16cqw, 22px);
   border-bottom: 1px solid #383934;
   background: #171815;
 }
 
-.caption img {
-  width: clamp(20px, 2.12cqw, 36px);
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
-}
-
-.caption > span:nth-child(2) { display: grid; gap: 4px; }
 .dates {
   color: var(--garage-muted);
   font: 650 clamp(9px, .82cqw, 14px)/1.16 var(--garage-mono);
@@ -165,26 +158,30 @@
   text-transform: uppercase;
 }
 
-.caption strong {
-  font-size: clamp(13px, 1.36cqw, 25px);
+.captionLine {
+  font-size: var(--caption-font-size);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -.025em;
+  overflow-wrap: anywhere;
 }
 
-.round {
-  display: grid;
-  gap: 2px;
-  justify-items: center;
-  padding: 5px 7px;
+.captionDate {
+  font-size: calc(.7 * var(--caption-font-size));
+  font-weight: 100;
+}
+
+.plate {
+  align-self: center;
+  padding: 7px 8px;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
   background: #32332e;
   color: var(--garage-metal);
-  font: 650 clamp(8px, .58cqw, 11px)/1 var(--garage-mono);
+  font: 750 clamp(9px, .8cqw, 14px)/1 var(--garage-mono);
   text-transform: uppercase;
+  white-space: nowrap;
 }
-.round b { font-size: clamp(17px, 1.7cqw, 30px); letter-spacing: -.07em; }
-.card[data-slot="current"] .round { background: var(--garage-red); color: var(--garage-ink); }
+.card[data-slot="current"] .plate { background: var(--garage-red); color: var(--garage-ink); }
 
 .panel {
   display: grid;
@@ -201,7 +198,7 @@
 }
 
 .card[data-slot="current"] .panel { height: var(--drawing-height); }
-.card:is([data-slot="next"], [data-slot="farRight"], [data-slot="offRight"]) .panel {
+.card:is([data-slot="next"], [data-slot="farRight"]) .panel {
   height: calc(.65 * var(--drawing-height));
 }
 
@@ -217,13 +214,10 @@
 .card[data-slot="current"] .car { opacity: 1; }
 
 .circuit {
-  overflow: hidden;
   padding-inline-start: 8px;
   border-inline-start: 2px solid #62635a;
   color: #cfcdc1;
   font: 600 clamp(9px, .84cqw, 14px)/1.2 var(--garage-mono);
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .card[data-slot="current"] .circuit { border-color: var(--garage-red); }
@@ -273,17 +267,15 @@
 
 @media (max-width: 900px) {
   .header { flex-wrap: wrap; align-items: center; }
-  .carousel { --caption-height: 76px; --drawing-height: clamp(154px, 58cqw, 370px); }
+  .carousel { --caption-height: 88px; --drawing-height: clamp(154px, 58cqw, 370px); }
   .card[data-slot] { --y: 34px; width: 56cqw; }
   .card[data-slot="current"] { --y: 0px; --x: 10cqw; width: 80cqw; }
   .card[data-slot="previous"] { --x: -51cqw; }
   .card[data-slot="next"] { --x: 95cqw; }
-  .card[data-slot="farLeft"], .card[data-slot="offLeft"] { --x: -112cqw; }
-  .card[data-slot="farRight"], .card[data-slot="offRight"] { --x: 156cqw; }
-  .caption { padding-inline: 10px; }
-  .caption strong { font-size: 16px; }
-  .caption img { width: 24px; }
-  .round { padding-inline: 6px; }
+  .card[data-slot="farLeft"] { --x: -112cqw; }
+  .card[data-slot="farRight"] { --x: 156cqw; }
+  .caption { --caption-font-size: 16px; padding-inline: 10px; }
+  .plate { padding-inline: 6px; }
   .actions { width: auto; margin-inline: var(--garage-gutter); }
 }
 

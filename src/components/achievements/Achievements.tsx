@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import GarageIcon from "@/components/motorsport/GarageIcon";
 import garage from "@/components/motorsport/Garage.module.css";
+import AchievementDialog, { type CardCenter } from "./AchievementDialog";
 import styles from "./Achievements.module.css";
 
 const archiveUrl = "https://teamunwired.in/projects";
@@ -32,11 +33,10 @@ const milestones = [
 
 export default function Achievements({ id }: { id: string }) {
   const rail = useRef<HTMLUListElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialogTrigger = useRef<HTMLButtonElement>(null);
   const requested = useRef<number | null>(null);
   const [active, setActive] = useState(0);
-  const [opened, setOpened] = useState(0);
-  const detail = milestones[opened];
+  const [opened, setOpened] = useState<{ index: number; origin: CardCenter | null } | null>(null);
 
   function scrollToCard(index: number) {
     const list = rail.current;
@@ -115,7 +115,12 @@ export default function Achievements({ id }: { id: string }) {
           <li key={milestone.year} className={styles.item}>
             <button type="button" className={styles.card} aria-haspopup="dialog"
               aria-label={`${milestone.year}: ${milestone.title}. Read achievement.`}
-              onClick={() => { setOpened(index); dialog.current?.showModal(); }}>
+              onClick={(event) => {
+                dialogTrigger.current = event.currentTarget;
+                const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+                const origin = event.detail > 0 ? { x: left + width / 2, y: top + height / 2 } : null;
+                setOpened({ index, origin });
+              }}>
               <span className={styles.plate}>
                 <span className={styles.photo}>
                   <Image src={`/assets/achievements/${milestone.photo}`} alt={milestone.alt} fill sizes="(max-width: 900px) 88vw, 40vw" />
@@ -132,21 +137,13 @@ export default function Achievements({ id }: { id: string }) {
         ))}
       </ul>
 
-      <dialog ref={dialog} className={styles.detail} aria-labelledby={`${id}-story`}>
-        <form method="dialog">
-          <button className={`${garage.tool} ${styles.close}`} aria-label="Close achievement">
-            <GarageIcon name="close" />
-          </button>
-        </form>
-        <div className={styles.detailPhoto}>
-          <Image src={`/assets/achievements/${detail.photo}`} alt={detail.alt} fill sizes="(max-width: 699px) 90vw, 540px" />
-        </div>
-        <div className={styles.detailText}>
-          <p className={styles.event}>{detail.year} · {detail.event}</p>
-          <h3 id={`${id}-story`}>{detail.title}</h3>
-          <p>{detail.story}</p>
-        </div>
-      </dialog>
+      {opened && (
+        <AchievementDialog id={id} achievement={milestones[opened.index]} openingOrigin={opened.origin}
+          onDismiss={() => {
+            setOpened(null);
+            dialogTrigger.current?.focus({ preventScroll: true });
+          }} />
+      )}
     </section>
   );
 }

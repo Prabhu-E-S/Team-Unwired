@@ -8,7 +8,7 @@ import RaceCalendar from "@/components/race-calendar/RaceCalendar";
 import Achievements from "@/components/achievements/Achievements";
 
 const asset = (name: string) => `/assets/${name}`;
-const NEXT_SECTION_SCROLL_DURATION = 40; // seconds
+const NEXT_SECTION_SCROLL_DURATION = 1; // seconds
 
 type Box = { x: number; y: number; w: number; h: number; opacity?: number; radius?: number; fit?: "cover" | "contain" };
 

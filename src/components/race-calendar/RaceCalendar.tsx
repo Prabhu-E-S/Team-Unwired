@@ -4,51 +4,44 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import GarageIcon from "@/components/motorsport/GarageIcon";
 import garage from "@/components/motorsport/Garage.module.css";
-import { races } from "./races";
+import { CALENDAR_YEAR, competitions, datedCompetitions, DAY_MS, formatSchedule, IST_OFFSET_MS } from "./competitions";
 import styles from "./RaceCalendar.module.css";
 
-const startingRound = races.findIndex((race) => race.slug === "azerbaijan");
-const raceStarts = races.map((race) => Date.parse(race.start));
 const AUTO_SLIDE_DELAY_MS = 5000;
-// Keep a card just outside either edge so it can slide into view.
-const slots = ["offLeft", "farLeft", "previous", "current", "next", "farRight", "offRight"] as const;
+const slots = ["farLeft", "previous", "current", "next", "farRight"] as const;
 
 function RaceClock() {
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
     function tick() {
       const time = Date.now();
       setNow(time);
-      if (time < raceStarts[raceStarts.length - 1]) {
-        timer = setTimeout(tick, 1000 - (time % 1000));
-      }
+      timer = window.setTimeout(tick, DAY_MS - ((time + IST_OFFSET_MS) % DAY_MS));
     }
-    timer = setTimeout(tick, 0);
-    return () => clearTimeout(timer);
+    let timer = window.setTimeout(tick, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
-  const next = now === null ? -1 : raceStarts.findIndex((start) => start > now);
-  const finished = now !== null && next === -1;
-  const seconds = next >= 0 && now !== null ? Math.ceil((raceStarts[next] - now) / 1000) : 0;
-  const digits = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
-    Math.floor(seconds / 60) % 60, seconds % 60];
+  const ongoing = now === null ? undefined : datedCompetitions.find((event) => event.start <= now && now < event.end);
+  const next = now === null ? undefined : datedCompetitions.find((event) => event.start > now);
+  // The schedule only gives dates. Count calendar days in India without implying a start time.
+  const days = next && now !== null ? Math.ceil((next.start - now) / DAY_MS) : null;
 
   return (
-    <aside className={styles.clock} aria-label={next >= 0 ? `Countdown to ${races[next].name}` : "Season status"}>
-      <span className={styles.clockLabel}>{finished ? "2025 championship" : "Next race starts in"}</span>
+    <aside className={styles.clock} aria-label="Competition schedule">
+      <span className={styles.clockLabel}>
+        {ongoing ? "Scheduled now" : next ? "Next event with dates" : `${CALENDAR_YEAR} event schedule`}
+      </span>
       <div className={styles.clockFace}>
-        <GarageIcon name={finished ? "flag" : "ignition"} />
-        {finished ? <strong className={styles.finished}>Season complete</strong> : (
-          <div className={styles.digits} role="timer">
-            {["Days", "Hours", "Minutes", "Seconds"].map((unit, index) => (
-              <span key={unit}>
-                <b>{now === null ? "––" : String(digits[index]).padStart(2, "0")}</b>
-                <abbr title={unit}>{["DD", "HH", "MM", "SS"][index]}</abbr>
-              </span>
-            ))}
-          </div>
+        <GarageIcon name={next && !ongoing ? "ignition" : "flag"} />
+        <strong className={styles.clockEvent}>
+          {ongoing?.name ?? next?.name ?? (now === null ? "Checking dates" : "No upcoming dated events")}
+        </strong>
+        {!ongoing && next && days !== null && (
+          <span className={styles.clockDays} role="timer" aria-label={`Days until ${next.name}`}>
+            <b>{days}</b> {days === 1 ? "day" : "days"}
+          </span>
         )}
       </div>
     </aside>
@@ -56,7 +49,7 @@ function RaceClock() {
 }
 
 export default function RaceCalendar({ id }: { id: string }) {
-  const [index, setIndex] = useState(startingRound);
+  const [index, setIndex] = useState(0);
   const section = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -64,7 +57,7 @@ export default function RaceCalendar({ id }: { id: string }) {
   const [touching, setTouching] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [paused, setPaused] = useState(false);
-  const race = races[index];
+  const competition = competitions[index];
   const dialog = useRef<HTMLDialogElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swipeTime = useRef(-Infinity);
@@ -79,7 +72,7 @@ export default function RaceCalendar({ id }: { id: string }) {
     return () => observer.disconnect();
   }, []);
 
-  const canAdvance = inView && !hovered && !keyboardFocus && !touching && !detailsOpen && !paused && index < races.length - 1;
+  const canAdvance = inView && !hovered && !keyboardFocus && !touching && !detailsOpen && !paused && index < competitions.length - 1;
   useEffect(() => {
     if (!canAdvance) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -106,7 +99,7 @@ export default function RaceCalendar({ id }: { id: string }) {
   }
 
   function move(by: number) {
-    setIndex((value) => Math.max(0, Math.min(races.length - 1, value + by)));
+    setIndex((value) => Math.max(0, Math.min(competitions.length - 1, value + by)));
   }
 
   return (
@@ -119,11 +112,11 @@ export default function RaceCalendar({ id }: { id: string }) {
       <header className={styles.header}>
         <h2 id={`${id}-title`}>
           <span aria-hidden="true" className={garage.livery} />
-          2025 Race Calendar
+          {CALENDAR_YEAR} Race Calendar
         </h2>
         <RaceClock />
       </header>
-      <div className={styles.carousel} role="group" aria-label="Browse races"
+      <div className={styles.carousel} role="group" aria-label="Browse competitions"
         onKeyDown={(event) => {
           if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
           event.preventDefault();
@@ -155,36 +148,30 @@ export default function RaceCalendar({ id }: { id: string }) {
           if (performance.now() - swipeTime.current < 250) event.stopPropagation();
         }}
       >
-        <div className={styles.stage}>
-          {slots.map((slot, position) => {
-            const target = index + position - 3;
-            const entry = races[target];
-            if (!entry) return null;
+        <div className={styles.stage} data-active={index}>
+          {competitions.map((entry, target) => {
+            const slot = slots[target - index + 2];
+            const dates = formatSchedule(entry.schedule);
             const selected = target === index;
             return (
-              <button type="button" key={entry.slug} data-slot={slot} className={styles.card}
-                inert={slot === "offLeft" || slot === "offRight"}
+              <button type="button" key={entry.code} data-slot={slot} className={styles.card}
                 onPointerEnter={(event) => { if (event.pointerType !== "touch") setHovered(true); }}
                 onPointerLeave={() => setHovered(false)}
                 tabIndex={selected ? 0 : -1}
-                aria-label={`${selected ? "Discover" : "Select"} ${entry.name}, ${entry.dates}`}
+                aria-label={`${selected ? "View details for" : "Select"} ${entry.name}, ${dates}, ${entry.venue}, ${entry.location}`}
                 onClick={() => selected ? openDetails() : setIndex(target)}>
                 <span className={styles.cardFace}>
                   <span className={styles.caption}>
-                    <Image src={`/assets/race-flags/${entry.flag}.svg`} width={32} height={20} alt="" unoptimized />
-                    <span>
-                      <span className={styles.dates}>{entry.dates}</span>
-                      <strong>{entry.name}</strong>
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span className={`${styles.captionLine} ${styles.captionDate}`}>{dates}</span>
+                      <strong className={styles.captionLine}>{entry.name}</strong>
                     </span>
-                    <span className={styles.round} aria-hidden="true">
-                      <span>Round</span>
-                      <b>{String(target + 1).padStart(2, "0")}</b>
-                    </span>
+                    <span className={styles.plate} aria-hidden="true">{entry.code}</span>
                   </span>
                   <span className={styles.panel}>
                     <Image className={styles.car} src="/assets/motorsport/formula-car.svg"
                       width={600} height={286} alt="" unoptimized />
-                    <span className={styles.circuit}>{entry.circuit}</span>
+                    <span className={styles.circuit}>{entry.venue}, {entry.location}</span>
                   </span>
                 </span>
               </button>
@@ -193,13 +180,13 @@ export default function RaceCalendar({ id }: { id: string }) {
         </div>
         <div className={styles.actions}>
           <div className={styles.controls}>
-            <button type="button" className={garage.tool} aria-label="Previous race" title="Previous race"
+            <button type="button" className={garage.tool} aria-label="Previous competition" title="Previous competition"
               disabled={index === 0} onClick={() => move(-1)}>
               <GarageIcon name="spanner" reverse />
               <span className={styles.direction}>Prev</span>
             </button>
-            <button type="button" className={garage.tool} aria-label="Next race" title="Next race"
-              disabled={index === races.length - 1} onClick={() => move(1)}>
+            <button type="button" className={garage.tool} aria-label="Next competition" title="Next competition"
+              disabled={index === competitions.length - 1} onClick={() => move(1)}>
               <span className={styles.direction}>Next</span>
               <GarageIcon name="spanner" />
             </button>
@@ -211,31 +198,23 @@ export default function RaceCalendar({ id }: { id: string }) {
             </button>
           </div>
           <button type="button" className={`${garage.action} ${styles.discover}`} aria-haspopup="dialog" onClick={openDetails}>
-            Discover the race <GarageIcon name="flag" />
+            Event details <GarageIcon name="flag" />
           </button>
         </div>
         <p className="sr-only" aria-live={canAdvance ? "off" : "polite"} aria-atomic="true">
-          Round {index + 1} of {races.length}. {race.name}. {race.dates}.
+          Event {index + 1} of {competitions.length}. {competition.name}. {formatSchedule(competition.schedule)}.
         </p>
       </div>
       <dialog className={styles.detail} ref={dialog} onClose={() => setDetailsOpen(false)} aria-labelledby={`${id}-detail-title`}>
         <form method="dialog">
-          <button className={garage.tool} aria-label="Close race details"><GarageIcon name="close" /></button>
+          <button className={garage.tool} aria-label="Close event details"><GarageIcon name="close" /></button>
         </form>
-        <p className={styles.dates}>Round {String(index + 1).padStart(2, "0")} / {races.length}</p>
-        <h3 id={`${id}-detail-title`}>{race.name}</h3>
-        <p>{race.dates} 2025</p>
+        <p className={styles.dates}>{competition.code}</p>
+        <h3 id={`${id}-detail-title`}>{competition.name} {CALENDAR_YEAR}</h3>
         <dl>
-          <dt>Circuit</dt><dd>{race.circuit}</dd>
-          <dt>Scheduled start</dt><dd><time dateTime={race.start}>
-            {new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit",
-              minute: "2-digit", timeZone: "UTC", timeZoneName: "short" }).format(Date.parse(race.start))}
-          </time></dd>
-          <dt>Race winner</dt><dd>{race.winner}</dd>
+          <dt>Dates</dt><dd>{formatSchedule(competition.schedule)}</dd>
+          <dt>Venue</dt><dd>{competition.venue}, {competition.location}</dd>
         </dl>
-        <a className={garage.action} href={`https://www.formula1.com/en/racing/2025/${race.slug}`}>
-          Official race results <GarageIcon name="flag" />
-        </a>
       </dialog>
     </section>
   );
