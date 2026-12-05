@@ -7,6 +7,7 @@ type Competition = {
   name: string;
   venue: string;
   location: string;
+  vehicleArt: string;
   schedule: Schedule;
 };
 
@@ -16,6 +17,7 @@ export const competitions: readonly Competition[] = [
     name: "Formula Bharat",
     venue: "Kari Motor Speedway",
     location: "Coimbatore",
+    vehicleArt: "formula-car.svg",
     schedule: { start: "2027-01-19", end: "2027-01-24" },
   },
   {
@@ -23,6 +25,7 @@ export const competitions: readonly Competition[] = [
     name: "Aravalli Terrain Vehicle Championship",
     venue: "Monark University",
     location: "Gujarat",
+    vehicleArt: "atvc-buggy.svg",
     schedule: { estimate: "Late March" },
   },
   {
@@ -30,6 +33,7 @@ export const competitions: readonly Competition[] = [
     name: "SAE Supra",
     venue: "Buddh International Circuit",
     location: "Greater Noida, Delhi NCR",
+    vehicleArt: "supra-formula.svg",
     schedule: { start: "2027-08-25", end: "2027-08-28" },
   },
 ];
