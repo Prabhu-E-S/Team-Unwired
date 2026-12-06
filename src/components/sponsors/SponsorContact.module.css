@@ -1,0 +1,67 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(330px, 32.45vw, 620px);
+  padding: 44px clamp(20px, 5vw, 72px);
+  border-bottom: 2px solid #f7631b;
+  background: #151619;
+  color: #fff;
+  font-family: Poppins, Inter, Arial, sans-serif;
+  text-align: center;
+}
+
+.photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+}
+
+.section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(4 9 30 / .24), rgb(4 9 30 / .63) 52%, rgb(4 9 30 / .34));
+  content: "";
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: clamp(18px, 1.8vw, 34px);
+}
+
+.content h2 {
+  font-size: clamp(28px, 2.85vw, 54px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.content p {
+  max-width: 50ch;
+  font-size: clamp(15px, 1.16vw, 22px);
+  line-height: 1.6;
+}
+
+.contact {
+  display: inline-grid;
+  place-items: center;
+  min-height: clamp(46px, 3.35vw, 64px);
+  padding-inline: clamp(27px, 2.35vw, 44px);
+  background: #c9470c;
+  color: #fff;
+  font-size: clamp(14px, 1.1vw, 20px);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.contact:hover {
+  background: #ac3b09;
+  text-decoration: none;
+}
+
+.contact:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}

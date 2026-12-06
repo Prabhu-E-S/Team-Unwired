@@ -7,10 +7,12 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import RaceCalendar from "@/components/race-calendar/RaceCalendar";
 import Achievements from "@/components/achievements/Achievements";
 import WheelGarage from "@/components/wheel-garage/WheelGarage";
+import PreviousSponsors from "@/components/sponsors/PreviousSponsors";
+import SponsorContact from "@/components/sponsors/SponsorContact";
+import SiteFooter from "@/components/footer/SiteFooter";
 
 const asset = (name: string) => `/assets/${name}`;
 const NEXT_SECTION_SCROLL_DURATION = 1; // seconds
-const DESKTOP_ARCHIVE_HEIGHT = 1531;
 
 type Box = { x: number; y: number; w: number; h: number; opacity?: number; radius?: number; fit?: "cover" | "contain" };
 
@@ -21,7 +23,7 @@ function Layer({ src, box, alt = "", className = "" }: { src: string; box: Box; 
 function Nav({ mobile = false }: { mobile?: boolean }) {
   const links = [
     ["Home", "home"], ["About", "about"], ["Projects", "projects"],
-    ["Gallery", "gallery"], ["Team", "about"], ["Sponsers", "sponsors"], ["Contacts", "contacts"],
+    ["Gallery", "gallery"], ["Team", "about"], ["Sponsors", "sponsors"], ["Contacts", "contacts"],
   ];
 
   const goTo = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -46,47 +48,6 @@ function Nav({ mobile = false }: { mobile?: boolean }) {
   </nav>;
 }
 
-const sponsorLogos: { src: string; box: Box; alt: string }[] = [
-  { src: "sp3.png", box: { x: 1113.58, y: 3319.1, w: 259.42, h: 134.37 }, alt: "Dassault Systèmes" },
-  { src: "sp21.png", box: { x: 1173.61, y: 3674.44, w: 156.37, h: 156.37 }, alt: "ONGC" },
-  { src: "sp9.png", box: { x: 374.86, y: 3531.45, w: 366.91, h: 92.81 }, alt: "Monogram sponsor" },
-  { src: "sp10.png", box: { x: 71, y: 3515.04, w: 265.77, h: 112.21 }, alt: "Scolarian Racing" },
-  { src: "sp8.png", box: { x: 817.84, y: 3526.62, w: 363.31, h: 103.62 }, alt: "Alkitech" },
-  { src: "sp7.png", box: { x: 288.38, y: 3297.76, w: 240.27, h: 177.04 }, alt: "Hella" },
-  { src: "sp5.png", box: { x: 567.59, y: 3319.1, w: 245.99, h: 134.32 }, alt: "HPL" },
-  { src: "sp4.png", box: { x: 913.86, y: 3296.79, w: 107.75, h: 178.84 }, alt: "Suvire" },
-  { src: "sp1.png", box: { x: 75.9, y: 3660.72, w: 163.39, h: 185.39 }, alt: "Kennametal" },
-  { src: "sp12.png", box: { x: 340.99, y: 3674.82, w: 181.75, h: 180.94 }, alt: "NIT Calicut" },
-  { src: "sp11.png", box: { x: 624.32, y: 3662.86, w: 163.6, h: 199.14 }, alt: "RS" },
-  { src: "sp61.png", box: { x: 842.56, y: 3659.55, w: 282.88, h: 163.44 }, alt: "GasoTech" },
-  { src: "black-simba-logo120-x1341.png", box: { x: 71, y: 3259, w: 189.94, h: 212.1 }, alt: "Black Simba Energy Drink" },
-];
-
-const socialIcons = [
-  { src: "you-tube.png", label: "YouTube", x: 943.73, w: 82.85 },
-  { src: "facebook.png", label: "Facebook", x: 1026.58, w: 97 },
-  { src: "instagram-circle.png", label: "Instagram", x: 1130.66, w: 90.94 },
-  { src: "linked-in.png", label: "LinkedIn", x: 1234.73, w: 80.83 },
-  { src: "x.png", label: "X", x: 1338.8, w: 50.52 },
-];
-
-function ContactDetails({ mobile = false }: { mobile?: boolean }) {
-  return <>
-    <div className={mobile ? "contact-block" : "contact-block desktop-contact team-contact"}>
-      <h2>Team Unwired</h2>
-      <p>For Enquiries Contact<br />Dr.V Sajith , Associate Professor(MED) &amp; Faculty Advisor<br />Team Unwired, NIT Calicut<br /><a href="tel:+919446361125">+91 9446361125</a>, <a href="mailto:sajith@nitc.ac.in">sajith@nitc.ac.in</a><br /><a href="mailto:teamunwired@nitc.ac.in">teamunwired@nitc.ac.in</a></p>
-    </div>
-    <div className={mobile ? "contact-block" : "contact-block desktop-contact info-contact"}>
-      <h2>For More Information</h2>
-      <p>Dr.Shijo Thomas, Associate Professor(MED)&amp; Faculty Advisor<br />Team Unwired, NIT Calicut<br /><a href="tel:+919446276409">+91 9446276409</a>, <a href="mailto:shijo@nitc.ac.in">shijo@nitc.ac.in</a></p>
-    </div>
-    <div className={mobile ? "contact-block" : "contact-block desktop-contact address-contact"}>
-      <h2>Contact Address</h2>
-      <p>Team Unwired<br />C/o Dr.V Sajith / Dr.Shijo Thomas<br />Department of Materials Science and Engineering<br />National Institute of Technology Calicut<br />Kattangal , Kerala , India</p>
-    </div>
-  </>;
-}
-
 function DesktopPage() {
   const [viewport, setViewport] = useState({ width: 1440, height: 859 });
   useEffect(() => {
@@ -95,7 +56,6 @@ function DesktopPage() {
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
-  const pageScale = Math.min(viewport.width / 1440, 1);
   const heroScale = Math.max(viewport.width / 1440, viewport.height / 859);
 
   return <div className="desktop-page">
@@ -118,33 +78,15 @@ function DesktopPage() {
       <RaceCalendar id="gallery" />
       <Achievements id="about" />
       <WheelGarage id="projects" />
-      <div className="relative overflow-hidden" style={{ height: DESKTOP_ARCHIVE_HEIGHT * pageScale }}>
-        <DesktopArchive scale={pageScale} />
-      </div>
+      <PreviousSponsors id="sponsors" />
+      <SponsorContact id="sponsor-contact" />
     </main>
-  </div>;
-}
-
-function DesktopArchive({ scale }: { scale: number }) {
-  return <div className="desktop-canvas" style={{ height: DESKTOP_ARCHIVE_HEIGHT, transform: `scale(${scale})` }}>
-      <section id="sponsors" className="absolute inset-x-0 top-0 h-[748px] overflow-hidden" aria-label="Previous sponsors">
-        <h2 className="sponsors-heading">PREVIOUS SPONSERS</h2>
-        <Layer src="grid.png" box={{ x: 16, y: 108, w: 1439, h: 640, opacity: 0.46 }} />
-        {sponsorLogos.map((logo) => <Layer key={logo.src} src={logo.src} alt={logo.alt} box={{ ...logo.box, y: logo.box.y - 3163 }} />)}
-      </section>
-
-      <footer id="contacts" className="absolute inset-x-0 top-[748px] h-[783px] bg-[rgba(53,49,49,0.31)] text-white">
-        <ContactDetails />
-        <Layer src="lg11.png" box={{ x: 1181, y: 202, w: 218, h: 252 }} alt="National Institute of Technology Calicut crest" />
-        <div className="absolute left-[85px] top-[602px] h-px w-[1308px] bg-white/35" />
-        <p className="absolute left-[113px] top-[683px] text-[20px]">Copyright © 2025 Team Unwired. All rights reserved.</p>
-        {socialIcons.map((icon) => <img key={icon.src} src={asset(icon.src)} alt={icon.label} title={icon.label} className="absolute top-[666px] h-[57px] object-contain" style={{ left: icon.x, width: icon.w }} />)}
-      </footer>
+    <SiteFooter id="contacts" />
   </div>;
 }
 
 function MobilePage() {
-  return <main className="mobile-page">
+  return <div className="mobile-page">
     <header id="mobile-home" className="mobile-hero" data-landing-hero>
       <img src={asset("grid.png")} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" />
       <img src={asset("fscar.png")} alt="Team Unwired race car" className="absolute bottom-0 left-[-30%] h-[68%] w-[115%] object-cover opacity-65" />
@@ -157,19 +99,15 @@ function MobilePage() {
         <img src={asset("gemini-generated-image-bogtqzbogtqzbogt1.png")} alt="UNWIRED" className="ml-[18%] w-[81%]" />
       </div>
     </header>
-    <RaceCalendar id="mobile-gallery" />
-    <Achievements id="mobile-about" />
-    <WheelGarage id="mobile-projects" />
-    <section id="mobile-sponsors" className="mobile-sponsors" aria-label="Previous sponsors">
-      <h2>PREVIOUS SPONSERS</h2>
-      <div>{sponsorLogos.map((logo) => <img key={logo.src} src={asset(logo.src)} alt={logo.alt} />)}</div>
-    </section>
-    <footer id="mobile-contacts" className="mobile-footer">
-      <ContactDetails mobile />
-      <img src={asset("lg11.png")} alt="National Institute of Technology Calicut crest" className="mt-8 w-24" />
-      <div className="mobile-footer-end"><p>Copyright © 2025 Team Unwired. All rights reserved.</p><div>{socialIcons.map((icon) => <img key={icon.src} src={asset(icon.src)} alt={icon.label} />)}</div></div>
-    </footer>
-  </main>;
+    <main>
+      <RaceCalendar id="mobile-gallery" />
+      <Achievements id="mobile-about" />
+      <WheelGarage id="mobile-projects" />
+      <PreviousSponsors id="mobile-sponsors" />
+      <SponsorContact id="mobile-sponsor-contact" />
+    </main>
+    <SiteFooter id="mobile-contacts" />
+  </div>;
 }
 
 export default function Home() {

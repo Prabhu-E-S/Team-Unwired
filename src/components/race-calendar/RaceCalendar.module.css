@@ -1,5 +1,6 @@
 .calendar {
   position: relative;
+  isolation: isolate;
   container-type: inline-size;
   width: 100%;
   overflow: clip;
@@ -8,6 +9,37 @@
   background: #000;
   color: var(--garage-metal);
   font-family: Inter, Arial, sans-serif;
+}
+
+.tireMarks {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tireTrack {
+  --tread-height: clamp(70px, 9cqw, 145px);
+  --tread-repeat: 72px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: calc(var(--track-length) + 2 * var(--tread-height));
+  height: var(--tread-height);
+  transform-origin: top left;
+  transform: rotate(var(--track-angle)) translate(calc(-1 * var(--tread-height)), -50%);
+  background: url("/assets/motorsport/tire-tread.svg") repeat-x left center / var(--tread-repeat) 100%;
+  opacity: .31;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tireTrack { animation: rollTread 720ms linear infinite paused; }
+  .tireTrack[data-active="true"] { animation-play-state: running; }
+}
+
+@keyframes rollTread {
+  to { background-position-x: var(--tread-repeat); }
 }
 
 .header {

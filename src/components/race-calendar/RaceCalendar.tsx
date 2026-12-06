@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import GarageIcon from "@/components/motorsport/GarageIcon";
 import garage from "@/components/motorsport/Garage.module.css";
 import { CALENDAR_YEAR, competitions, datedCompetitions, DAY_MS, formatSchedule, IST_OFFSET_MS } from "./competitions";
+import TireMarks from "./TireMarks";
 import styles from "./RaceCalendar.module.css";
 
 const AUTO_SLIDE_DELAY_MS = 5000;
@@ -109,6 +110,7 @@ export default function RaceCalendar({ id }: { id: string }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false);
       }}
     >
+      <TireMarks active={inView && !paused && !detailsOpen} />
       <header className={styles.header}>
         <h2 id={`${id}-title`}>
           <span aria-hidden="true" className={garage.livery} />
