@@ -6,9 +6,11 @@ import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import RaceCalendar from "@/components/race-calendar/RaceCalendar";
 import Achievements from "@/components/achievements/Achievements";
+import WheelGarage from "@/components/wheel-garage/WheelGarage";
 
 const asset = (name: string) => `/assets/${name}`;
 const NEXT_SECTION_SCROLL_DURATION = 1; // seconds
+const DESKTOP_ARCHIVE_HEIGHT = 1531;
 
 type Box = { x: number; y: number; w: number; h: number; opacity?: number; radius?: number; fit?: "cover" | "contain" };
 
@@ -19,7 +21,7 @@ function Layer({ src, box, alt = "", className = "" }: { src: string; box: Box; 
 function Nav({ mobile = false }: { mobile?: boolean }) {
   const links = [
     ["Home", "home"], ["About", "about"], ["Projects", "projects"],
-    ["Gallery", "gallery"], ["Team", "team"], ["Sponsers", "sponsors"], ["Contacts", "contacts"],
+    ["Gallery", "gallery"], ["Team", "about"], ["Sponsers", "sponsors"], ["Contacts", "contacts"],
   ];
 
   const goTo = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -39,7 +41,7 @@ function Nav({ mobile = false }: { mobile?: boolean }) {
   return <nav aria-label="Main navigation" className={mobile ? "mobile-nav" : "desktop-nav"}>
     {links.map(([label, id]) => {
       const target = mobile ? `mobile-${id}` : id;
-      return <a href={`#${target}`} key={id} onClick={(event) => goTo(event, target)}>{label}</a>;
+      return <a href={`#${target}`} key={label} onClick={(event) => goTo(event, target)}>{label}</a>;
     })}
   </nav>;
 }
@@ -115,7 +117,8 @@ function DesktopPage() {
     <main>
       <RaceCalendar id="gallery" />
       <Achievements id="about" />
-      <div className="relative overflow-hidden" style={{ height: 2629 * pageScale }}>
+      <WheelGarage id="projects" />
+      <div className="relative overflow-hidden" style={{ height: DESKTOP_ARCHIVE_HEIGHT * pageScale }}>
         <DesktopArchive scale={pageScale} />
       </div>
     </main>
@@ -123,33 +126,14 @@ function DesktopPage() {
 }
 
 function DesktopArchive({ scale }: { scale: number }) {
-  return <div className="desktop-canvas" style={{ transform: `scale(${scale})` }}>
-      <section id="team" className="absolute left-[4px] top-0 h-[464px] w-[1432px]" aria-label="Become our sponsor">
-        <Layer src="image21.png" box={{ x: 0, y: 0, w: 1432, h: 464 }} alt="Team Unwired members and sponsorship invitation" />
-      </section>
-
-      <section id="projects" className="absolute inset-x-0 top-[375px] h-[633px] overflow-hidden bg-[#070707]" aria-label="Active projects in our garage">
-        <h2 className="projects-heading">ACTIVE PROJECTS IN OUR GARAGE</h2>
-        <div className="absolute left-[425px] top-[257px] h-[294px] w-[602px] bg-[#d9d9d9]" />
-        <img src={asset("rectangle22.svg")} alt="" className="absolute left-0 top-[163px] h-[459px] w-[351px] rotate-180" />
-        <img src={asset("rectangle21.svg")} alt="" className="absolute left-[1100px] top-[158px] h-[457px] w-[325px]" />
-        <Layer src="image17.png" box={{ x: 478, y: 257, w: 495, h: 290 }} alt="Disha Expo 2024 project story" />
-        <Layer src="image17.png" box={{ x: 0, y: 317, w: 351, h: 206 }} alt="Disha Expo 2024 story preview" />
-        <Layer src="image17.png" box={{ x: 1108, y: 329, w: 310, h: 182 }} alt="Disha Expo 2024 story preview" />
-        <img src={asset("ellipse13.svg")} alt="" className="absolute left-[179px] top-[370px] h-[39px] w-[39px]" />
-        <img src={asset("ellipse13.svg")} alt="" className="absolute left-[1193px] top-[370px] h-[39px] w-[39px]" />
-        <img src={asset("back.png")} alt="" className="absolute left-[177px] top-[374px] h-[31px] w-[41px] object-contain" />
-        <img src={asset("back.png")} alt="" className="absolute left-[1191px] top-[374px] h-[31px] w-[41px] rotate-180 object-contain" />
-        <p className="absolute left-[646px] top-[593px] font-['Leelawadee_UI'] text-[20px] text-[#7d9bcc]">View All Stories →</p>
-      </section>
-
-      <section id="sponsors" className="absolute inset-x-0 top-[1098px] h-[748px] overflow-hidden" aria-label="Previous sponsors">
+  return <div className="desktop-canvas" style={{ height: DESKTOP_ARCHIVE_HEIGHT, transform: `scale(${scale})` }}>
+      <section id="sponsors" className="absolute inset-x-0 top-0 h-[748px] overflow-hidden" aria-label="Previous sponsors">
         <h2 className="sponsors-heading">PREVIOUS SPONSERS</h2>
         <Layer src="grid.png" box={{ x: 16, y: 108, w: 1439, h: 640, opacity: 0.46 }} />
         {sponsorLogos.map((logo) => <Layer key={logo.src} src={logo.src} alt={logo.alt} box={{ ...logo.box, y: logo.box.y - 3163 }} />)}
       </section>
 
-      <footer id="contacts" className="absolute inset-x-0 top-[1846px] h-[783px] bg-[rgba(53,49,49,0.31)] text-white">
+      <footer id="contacts" className="absolute inset-x-0 top-[748px] h-[783px] bg-[rgba(53,49,49,0.31)] text-white">
         <ContactDetails />
         <Layer src="lg11.png" box={{ x: 1181, y: 202, w: 218, h: 252 }} alt="National Institute of Technology Calicut crest" />
         <div className="absolute left-[85px] top-[602px] h-px w-[1308px] bg-white/35" />
@@ -175,12 +159,7 @@ function MobilePage() {
     </header>
     <RaceCalendar id="mobile-gallery" />
     <Achievements id="mobile-about" />
-    <section id="mobile-team" className="mobile-team" aria-label="Become our sponsor"><img src={asset("image21.png")} alt="Team Unwired members and sponsorship invitation" /></section>
-    <section id="mobile-projects" className="mobile-projects" aria-label="Active projects in our garage">
-      <h2>ACTIVE PROJECTS IN OUR GARAGE</h2>
-      <img src={asset("image17.png")} alt="Disha Expo 2024 project story" />
-      <p>View All Stories →</p>
-    </section>
+    <WheelGarage id="mobile-projects" />
     <section id="mobile-sponsors" className="mobile-sponsors" aria-label="Previous sponsors">
       <h2>PREVIOUS SPONSERS</h2>
       <div>{sponsorLogos.map((logo) => <img key={logo.src} src={asset(logo.src)} alt={logo.alt} />)}</div>

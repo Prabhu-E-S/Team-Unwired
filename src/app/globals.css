@@ -13,10 +13,9 @@ a:hover { text-decoration: underline; }
 .hero-art { position: absolute; left: calc(50% - 720px); top: calc(50% - 429.5px); width: 1440px; height: 859px; overflow: hidden; transform-origin: center center; font-family: Inter, Arial, sans-serif; }
 .hero-header { position: absolute; z-index: 30; top: 40px; left: 50%; display: flex; align-items: flex-start; justify-content: space-between; width: min(100%, 1440px); padding: 0 100px 0 62px; transform: translateX(-50%); }
 .hero-logo { display: block; width: 156px; height: 88px; margin-top: 9px; object-fit: contain; }
-.desktop-canvas { position: absolute; left: calc(50% - 720px); top: 0; width: 1440px; height: 2629px; transform-origin: top center; overflow: hidden; background: #070707; font-family: Inter, Arial, sans-serif; }
+.desktop-canvas { position: absolute; left: calc(50% - 720px); top: 0; width: 1440px; transform-origin: top center; overflow: hidden; background: #070707; font-family: Inter, Arial, sans-serif; }
 .desktop-nav { display: flex; align-items: center; justify-content: space-between; width: 581px; gap: 9px; color: rgba(255,255,255,.9); font-family: "EB Garamond", Georgia, serif; font-size: 24px; font-weight: 600; white-space: nowrap; }
 .desktop-nav a { line-height: 31px; }
-.projects-heading { position: absolute; left: 471px; top: 114px; margin: 0; font-family: "Robot Heroes", "Arial Black", sans-serif; font-size: 24px; font-weight: 400; white-space: nowrap; opacity: .77; letter-spacing: .05em; }
 .sponsors-heading { position: absolute; left: 351px; top: 0; width: 729px; height: 75px; margin: 0; color: rgba(255,246,246,.61); font-family: "Marko One", Georgia, serif; font-size: 64px; font-weight: 400; line-height: 1.208; white-space: nowrap; }
 .contact-block h2 { margin: 0 0 25px; font-weight: 700; }
 .contact-block p { margin: 0; }
@@ -39,12 +38,6 @@ a:hover { text-decoration: underline; }
   .mobile-hero { position: relative; height: 100dvh; min-height: 0; padding: 16px 18px; overflow: hidden; background: #070707; }
   .mobile-nav { position: relative; z-index: 20; display: flex; gap: 16px; overflow-x: auto; margin-top: 10px; padding-bottom: 8px; font-family: "EB Garamond", Georgia, serif; font-size: 17px; white-space: nowrap; scrollbar-width: none; }
   .mobile-nav::-webkit-scrollbar { display: none; }
-  .mobile-team { overflow: hidden; }
-  .mobile-team img { display: block; width: 100%; min-height: 180px; object-fit: cover; }
-  .mobile-projects { padding: 36px 20px 44px; text-align: center; background: #070707; }
-  .mobile-projects h2 { margin: 0 0 24px; font-size: 17px; letter-spacing: .06em; }
-  .mobile-projects img { display: block; width: 100%; }
-  .mobile-projects p { margin: 28px 0 0; color: #7d9bcc; font-size: 14px; }
   .mobile-sponsors { padding: 38px 18px 52px; background: #070707 url('/assets/grid.png') center / 450px auto; }
   .mobile-sponsors h2 { margin: 0 0 32px; color: rgba(255,246,246,.7); font-family: "Marko One", Georgia, serif; font-size: clamp(21px, 6.2vw, 30px); font-weight: 400; text-align: center; }
   .mobile-sponsors > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: 22px 16px; }
