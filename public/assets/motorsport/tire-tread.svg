@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="100" viewBox="0 0 72 100">
+  <defs>
+    <pattern id="lugs" width="36" height="41" patternUnits="userSpaceOnUse">
+      <g fill="#929292">
+        <path d="M0 0h10l3 6-2 4H0zm17 1h13l4 9H19l-3-5zm-17 10h11l2 3-4 4H0zm18 0h16l-4 7H15zm-18 9h36v2H0zm5 4h16l-4 8H0zm20 0h11v8H20zm-25 10h16l-5 7H0zm20 0h16v7H16z"/>
+        <path opacity=".5" d="M11 0h2l2 3-2 1zm19 1h3l1 4h-2zm-17 35h2l-2 3h-2zm1-23h2l-3 4h-2z"/>
+      </g>
+    </pattern>
+    <rect id="tread" width="72" height="41" fill="url(#lugs)"/>
+  </defs>
+  <use href="#tread"/>
+  <use href="#tread" transform="translate(72 100) rotate(180)"/>
+</svg>

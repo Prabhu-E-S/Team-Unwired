@@ -81,15 +81,6 @@
   letter-spacing: -.035em;
   text-transform: uppercase;
 }
-.counter {
-  display: inline-block;
-  padding: 4px 11px;
-  clip-path: polygon(6px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
-  background: #202023;
-  color: #c2bfbb;
-  font: 600 11px/1 var(--garage-mono);
-  text-transform: uppercase;
-}
 .hint { margin-top: 6px; color: #a09d99; font: 500 10px/1.4 var(--garage-mono); }
 .hint span:last-child { display: none; }
 

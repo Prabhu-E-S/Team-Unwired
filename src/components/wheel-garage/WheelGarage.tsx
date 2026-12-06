@@ -94,7 +94,6 @@ export default function WheelGarage({ id }: { id: string }) {
         <div className={styles.stage}>
           <div className={styles.readout} aria-live="polite">
             <p className={styles.readoutTitle}>{projects[active].name}</p>
-            <p className={styles.counter}>Project 0{active + 1} / 0{projects.length}</p>
             <p className={styles.hint} aria-hidden="true">
               <span>Scroll the wheel to switch</span>
               <span>Swipe the wheel to switch</span>
