@@ -9,8 +9,8 @@ import styles from "./WheelGarage.module.css";
 const projects = [
   {
     code: "FB2027", name: "Formula Bharat", category: "Formula Student",
-    photo: "/assets/achievements/senna-2023.jpg", caption: "Archive photo · Senna", position: "50% 66%",
-    alt: "Team Unwired members around their Senna Formula Student car",
+    photo: "/assets/FB-26.jpeg", caption: "Team Unwired · Formula Bharat 2026", position: "50% 66%",
+    alt: "Team Unwired’s Formula Bharat car on the starting grid",
     description: "The single-seater project for Formula Bharat brings the chassis, suspension and powertrain together for a tight circuit.",
   },
   {
@@ -31,9 +31,13 @@ const angles = [-50, 0, 50];
 const lastProject = projects.length - 1;
 const wheelThreshold = 36;
 const wheelQuietTime = 155;
+const photoSizes = "(max-width: 599px) 91vw, (max-width: 840px) 46vw, 32vw";
 
 export default function WheelGarage({ id }: { id: string }) {
-  const [active, setActive] = useState(0);
+  const [{ active, previous }, setSelection] = useState({
+    active: 0,
+    previous: null as number | null,
+  });
   const current = useRef(0);
   const dial = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
@@ -41,9 +45,19 @@ export default function WheelGarage({ id }: { id: string }) {
 
   const select = useCallback((target: number) => {
     const bounded = Math.max(0, Math.min(lastProject, target));
+    const previous = current.current;
+    if (bounded === previous) return;
+
     current.current = bounded;
-    setActive(bounded);
+    const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setSelection({
+      active: bounded,
+      previous: animate ? previous : null,
+    });
   }, []);
+
+  const outgoing = previous === null ? null : projects[previous];
+  const direction = previous === null ? undefined : active > previous ? "forward" : "backward";
 
   useEffect(() => {
     const surface = dial.current;
@@ -174,13 +188,26 @@ export default function WheelGarage({ id }: { id: string }) {
           </div>
           {projects.map((project, index) => {
             const competition = competitions.find(({ code }) => code === project.code);
+            const previousPhoto = active === index ? outgoing : null;
             return (
               <div role="tabpanel" tabIndex={0} key={project.code} id={`${id}-panel-${index}`}
-                aria-labelledby={`${id}-tab-${index}`} className={styles.panel} hidden={active !== index}>
+                aria-labelledby={`${id}-tab-${index}`} className={styles.panel} hidden={active !== index}
+                data-direction={previousPhoto ? direction : undefined}>
                 <figure className={styles.media}>
-                  <Image src={project.photo} alt={project.alt} fill
-                    sizes="(max-width: 599px) 91vw, (max-width: 840px) 46vw, 32vw"
-                    style={{ objectPosition: project.position }} />
+                  {previousPhoto && (
+                    <div className={styles.outgoingPhoto} aria-hidden="true" onAnimationEnd={() => {
+                      setSelection((selection) => selection.active === index && selection.previous === previous
+                        ? { ...selection, previous: null }
+                        : selection);
+                    }}>
+                      <Image src={previousPhoto.photo} alt="" fill sizes={photoSizes}
+                        style={{ objectPosition: previousPhoto.position }} />
+                    </div>
+                  )}
+                  <div className={styles.projectPhoto}>
+                    <Image src={project.photo} alt={project.alt} fill sizes={photoSizes}
+                      style={{ objectPosition: project.position }} loading="eager" />
+                  </div>
                   <figcaption>{project.caption}</figcaption>
                 </figure>
                 <div className={styles.info}>

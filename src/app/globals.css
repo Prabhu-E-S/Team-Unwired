@@ -1,7 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Inter:wght@400;500;700&family=Poppins:wght@400;600&display=swap");
 @import "tailwindcss";
 
-:root { color-scheme: dark; }
+@font-face {
+  font-family: "Jersey M54";
+  src: url("/fonts/jersey_m54/Jersey%20M54.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-jersey: "Jersey M54", Inter, Arial, sans-serif;
+  color-scheme: dark;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; }
 body { margin: 0; background: #070707; color: #fff; }
@@ -13,7 +24,8 @@ a:hover { text-decoration: underline; }
 .hero-art { position: absolute; left: calc(50% - 720px); top: calc(50% - 429.5px); width: 1440px; height: 859px; overflow: hidden; transform-origin: center center; font-family: Inter, Arial, sans-serif; }
 .hero-header { position: absolute; z-index: 30; top: 40px; left: 50%; display: flex; align-items: flex-start; justify-content: space-between; width: min(100%, 1440px); padding: 0 100px 0 62px; transform: translateX(-50%); }
 .hero-logo { display: block; width: 156px; height: 88px; margin-top: 9px; object-fit: contain; }
-.desktop-nav { display: flex; align-items: center; justify-content: space-between; width: 581px; gap: 9px; color: rgba(255,255,255,.9); font-family: "EB Garamond", Georgia, serif; font-size: 24px; font-weight: 600; white-space: nowrap; }
+.desktop-nav, .mobile-nav { font-family: var(--font-jersey); font-weight: 400; }
+.desktop-nav { display: flex; align-items: center; justify-content: space-between; width: 581px; gap: 9px; color: rgba(255,255,255,.9); font-size: 23px; white-space: nowrap; }
 .desktop-nav a { line-height: 31px; }
 .mobile-page { display: none; }
 
@@ -27,6 +39,6 @@ a:hover { text-decoration: underline; }
   .desktop-page { display: none; }
   .mobile-page { display: block; overflow: hidden; font-family: Inter, Arial, sans-serif; }
   .mobile-hero { position: relative; height: 100dvh; min-height: 0; padding: 16px 18px; overflow: hidden; background: #070707; }
-  .mobile-nav { position: relative; z-index: 20; display: flex; gap: 16px; overflow-x: auto; margin-top: 10px; padding-bottom: 8px; font-family: "EB Garamond", Georgia, serif; font-size: 17px; white-space: nowrap; scrollbar-width: none; }
+  .mobile-nav { position: relative; z-index: 20; display: flex; gap: 16px; overflow-x: auto; margin-top: 10px; padding-bottom: 8px; font-size: 17px; white-space: nowrap; scrollbar-width: none; }
   .mobile-nav::-webkit-scrollbar { display: none; }
 }

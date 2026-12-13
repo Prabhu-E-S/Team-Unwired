@@ -8,35 +8,37 @@ import GarageIcon from "@/components/motorsport/GarageIcon";
 import garage from "@/components/motorsport/Garage.module.css";
 import styles from "./Achievements.module.css";
 
-type Achievement = {
+export type Achievement = {
   year: string;
   event: string;
   title: string;
-  photo: string;
-  alt: string;
+  photo?: string;
+  photoPosition?: string;
+  alt?: string;
   story: string;
 };
-
-export type CardCenter = { x: number; y: number };
 
 type Props = {
   id: string;
   achievement: Achievement;
-  openingOrigin: CardCenter | null;
   onDismiss: () => void;
 };
 
-const EXPAND_SECONDS = 0.32;
+const SLIDE_IN_SECONDS = 0.46;
 const LIFT_SECONDS = 0.7;
 const LOWER_SECONDS = 0.32;
-const DISMISS_SECONDS = 0.16;
-const ENTRANCE_SCALE = 0.91;
+const SLIDE_OUT_SECONDS = 0.42;
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export default function AchievementDialog({ id, achievement, openingOrigin, onDismiss }: Props) {
+function belowViewport(panel: HTMLDialogElement) {
+  const restingTop = panel.getBoundingClientRect().top - Number(gsap.getProperty(panel, "y"));
+  return window.innerHeight - restingTop;
+}
+
+export default function AchievementDialog({ id, achievement, onDismiss }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const shutter = useRef<HTMLDivElement>(null);
   const roller = useRef<HTMLDivElement>(null);
@@ -50,23 +52,11 @@ export default function AchievementDialog({ id, achievement, openingOrigin, onDi
     if (!panel || !door || !axle) return;
 
     panel.showModal();
-    if (openingOrigin && !prefersReducedMotion()) {
-      const bounds = panel.getBoundingClientRect();
-      const maxX = Math.min(96, bounds.left + bounds.width * (1 - ENTRANCE_SCALE) / 2);
-      const maxY = Math.min(64, bounds.top + bounds.height * (1 - ENTRANCE_SCALE) / 2);
-
+    if (!prefersReducedMotion()) {
       motion.current = gsap.timeline()
-        .fromTo(panel, {
-          x: gsap.utils.clamp(-maxX, maxX, openingOrigin.x - bounds.left - bounds.width / 2),
-          y: gsap.utils.clamp(-maxY, maxY, openingOrigin.y - bounds.top - bounds.height / 2),
-          scale: ENTRANCE_SCALE,
-          opacity: 0.4,
-        }, {
-          x: 0,
+        .fromTo(panel, { y: belowViewport(panel) }, {
           y: 0,
-          scale: 1,
-          opacity: 1,
-          duration: EXPAND_SECONDS,
+          duration: SLIDE_IN_SECONDS,
           ease: "power2.out",
         })
         .to(door, { yPercent: -100, duration: LIFT_SECONDS, ease: "sine.inOut" })
@@ -93,19 +83,16 @@ export default function AchievementDialog({ id, achievement, openingOrigin, onDi
 
     return () => {
       motion.current?.kill();
-      gsap.set([panel, door, axle], { clearProps: "transform,opacity" });
+      gsap.set([panel, door, axle], { clearProps: "transform" });
       panel.close();
     };
-  }, [openingOrigin]);
+  }, []);
 
-  function dismiss(animate: boolean) {
+  function dismiss() {
     const panel = dialog.current;
     const door = shutter.current;
     const axle = roller.current;
-    if (!panel?.open || !door || !axle) return;
-
-    const shouldAnimate = animate && !prefersReducedMotion();
-    if (closing.current && shouldAnimate) return;
+    if (!panel?.open || !door || !axle || closing.current) return;
     motion.current?.kill();
 
     const finish = () => {
@@ -113,7 +100,7 @@ export default function AchievementDialog({ id, achievement, openingOrigin, onDi
       onDismiss();
     };
 
-    if (!shouldAnimate) {
+    if (prefersReducedMotion()) {
       finish();
       return;
     }
@@ -130,22 +117,21 @@ export default function AchievementDialog({ id, achievement, openingOrigin, onDi
         ease: "power2.inOut",
       });
     }
-    motion.current = exit.to(panel, { scale: "-=0.03", opacity: 0, duration: DISMISS_SECONDS, ease: "power1.in" });
+    motion.current = exit.to(panel, { y: belowViewport(panel), duration: SLIDE_OUT_SECONDS, ease: "power2.in" });
   }
 
   return createPortal(
     <dialog ref={dialog} className={`${garage.theme} ${styles.detail}`} aria-labelledby={`${id}-story`}
       onCancel={(event) => {
         event.preventDefault();
-        dismiss(false);
+        dismiss();
       }}>
       <header className={styles.detailHeader}>
         <span className={styles.detailLabel}>
           <GarageIcon name="garage" />
           Achievement details
         </span>
-        <button type="button" className={`${garage.tool} ${styles.close}`} aria-label="Close achievement"
-          onClick={(event) => dismiss(event.detail > 0)}>
+        <button type="button" className={`${garage.tool} ${styles.close}`} aria-label="Close achievement" onClick={dismiss}>
           <GarageIcon name="close" />
         </button>
       </header>
@@ -155,7 +141,8 @@ export default function AchievementDialog({ id, achievement, openingOrigin, onDi
       <div className={styles.bay}>
         <article className={styles.detailContent}>
           <div className={styles.detailPhoto}>
-            <Image src={`/assets/achievements/${achievement.photo}`} alt={achievement.alt} fill
+            <Image src={achievement.photo ?? "/assets/logo1.png"} style={{ objectPosition: achievement.photoPosition }}
+              alt={achievement.alt ?? ""} data-team-logo={!achievement.photo || undefined} fill
               sizes="(max-width: 640px) calc(100vw - 52px), 566px" loading="eager" />
           </div>
           <div className={styles.detailText}>

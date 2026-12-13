@@ -25,6 +25,8 @@
 }
 
 .stage {
+  --project-duration: 440ms;
+  --project-transition: var(--project-duration) var(--garage-ease);
   --wheel-size: clamp(320px, 32.7vw, 460px);
   --axle-x: calc(var(--wheel-size) * .018);
   --arc-size: calc(var(--wheel-size) + 30px);
@@ -67,6 +69,12 @@
   transform-origin: right;
   content: "";
 }
+.readoutTitle,
+.info h3 {
+  font-family: "Jersey M54", Inter, Arial, sans-serif;
+  font-weight: 400;
+}
+
 .readoutTitle {
   display: table;
   padding: 1px 15px 5px 1px;
@@ -75,8 +83,6 @@
   border-bottom-right-radius: 7px;
   background: linear-gradient(90deg, #0b0b0c, #1c1312);
   font-size: clamp(21px, 2vw, 31px);
-  font-style: italic;
-  font-weight: 800;
   line-height: 1.1;
   letter-spacing: -.035em;
   text-transform: uppercase;
@@ -175,6 +181,7 @@
 @media (hover: hover) { .stop:hover { color: #fff4ee; } }
 
 .panel:not([hidden]) {
+  position: relative;
   display: grid;
   grid-area: 2 / 2;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -185,11 +192,37 @@
   border-radius: 13px;
   background: #202022;
   box-shadow: inset 0 0 0 2px #151517;
-  animation: displayProject 250ms var(--garage-ease) both;
 }
 .panel:focus-visible { outline: 2px solid var(--garage-red); outline-offset: 3px; }
 .media { position: relative; min-width: 0; aspect-ratio: 1.03; overflow: hidden; background: #1a1b1a; }
 .media img { object-fit: cover; }
+.projectPhoto, .outgoingPhoto { position: absolute; inset: 0; }
+
+.panel[data-direction="forward"] {
+  --incoming-offset: 100%;
+  --outgoing-offset: -100%;
+}
+
+.panel[data-direction="backward"] {
+  --incoming-offset: -100%;
+  --outgoing-offset: 100%;
+}
+
+.panel[data-direction] .projectPhoto {
+  animation: projectPhotoIn var(--project-transition) both;
+}
+
+.outgoingPhoto { animation: projectPhotoOut var(--project-transition) both; }
+
+@keyframes projectPhotoIn {
+  from { transform: translateX(var(--incoming-offset)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes projectPhotoOut {
+  to { transform: translateX(var(--outgoing-offset)); }
+}
+
 .media figcaption {
   position: absolute;
   inset: auto auto 0 0;
@@ -211,7 +244,6 @@
 .info h3 {
   margin: 7px 0 10px;
   font-size: clamp(26px, 3.1vw, 46px);
-  font-weight: 800;
   line-height: 1.06;
   letter-spacing: -.045em;
 }
@@ -231,11 +263,6 @@
 .venue dt { color: #aaa7a6; }
 .venue dd { margin-top: 5px; font-size: 14px; line-height: 1.4; }
 .venue dd span { display: block; margin-top: 2px; color: #aaa7a6; font-size: 12px; }
-
-@keyframes displayProject {
-  from { opacity: .65; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 
 @media (max-width: 840px) {
   .stage {
@@ -275,5 +302,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .wheel, .arcs circle { transition: none; }
-  .panel:not([hidden]) { animation: none; }
+  .panel[data-direction] .projectPhoto { animation: none; }
+  .outgoingPhoto { display: none; }
 }

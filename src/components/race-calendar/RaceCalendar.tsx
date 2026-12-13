@@ -171,8 +171,12 @@ export default function RaceCalendar({ id }: { id: string }) {
                     <span className={styles.plate} aria-hidden="true">{entry.code}</span>
                   </span>
                   <span className={styles.panel}>
-                    <Image className={styles.car} src={`/assets/motorsport/${entry.vehicleArt}`}
-                      width={600} height={286} alt="" unoptimized />
+                    <span className={styles.photo}>
+                      <span className={styles.photoFrame} data-rotate={entry.vehiclePhoto.rotateCounterclockwise || undefined}>
+                        <Image className={styles.car} src={entry.vehiclePhoto.src} alt="" fill
+                          sizes="(max-width: 900px) 80vw, 36vw" style={{ objectPosition: entry.vehiclePhoto.position }} />
+                      </span>
+                    </span>
                     <span className={styles.circuit}>{entry.venue}, {entry.location}</span>
                   </span>
                 </span>

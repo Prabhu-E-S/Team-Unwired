@@ -1,0 +1,621 @@
+// Team Unwired’s published roster: https://teamunwired.in/teamtry
+export type TeamMember = {
+  name: string;
+  position: string;
+  photo?: string;
+  linkedin?: string;
+  profile?: string;
+  detail?: string;
+};
+
+export type TeamBatch = {
+  id: string;
+  title: string;
+  label: string;
+  members: readonly TeamMember[];
+};
+
+export const teamBatches: readonly TeamBatch[] = [
+  {
+    id: "faculty",
+    title: "Faculty",
+    label: "Faculty",
+    members: [
+      {
+        name: "A. M. Sreenath",
+        position: "Faculty Advisor",
+        photo: "a-m-sreenath.webp",
+        profile: "https://nitc.ac.in/department/mechanical-engineering-/faculty-and-staff/faculty/a036928f-b2a5-436b-9772-0e0da0f17e02",
+        detail: "Assistant Professor, Mechanical Engineering",
+      },
+    ],
+  },
+  {
+    id: "2025",
+    title: "Batch of 2025",
+    label: "B21",
+    members: [
+      {
+        name: "Sreekumar CS",
+        position: "BAJA Captain",
+        photo: "sreekumar-cs.webp",
+        linkedin: "https://www.linkedin.com/in/sreekumar-c-s-a03b49244",
+      },
+      {
+        name: "Rohit A",
+        position: "Formula Student Captain",
+        photo: "rohit-a.webp",
+      },
+      {
+        name: "Pithani Baby Saatwika",
+        position: "Suspension",
+        photo: "pithani-baby-saatwika.webp",
+        linkedin: "https://www.linkedin.com/in/pithani-saatwika-1a2501250",
+      },
+      {
+        name: "Nisheeth Nayan",
+        position: "Suspension",
+        photo: "nisheeth-nayan.webp",
+        linkedin: "https://www.linkedin.com/in/nisheeth-nayan-b39202179",
+      },
+      {
+        name: "Varsha D",
+        position: "Suspension",
+        photo: "varsha-d.webp",
+        linkedin: "https://www.linkedin.com/in/varsha-d-443063261",
+      },
+      {
+        name: "Joel Kurien John",
+        position: "Powertrain",
+        photo: "joel-kurien-john.webp",
+        linkedin: "https://www.linkedin.com/in/joel-john-264a77246",
+      },
+      {
+        name: "C Om Vishnu Teja",
+        position: "Suspension",
+        photo: "c-om-vishnu-teja.webp",
+        linkedin: "https://www.linkedin.com/in/c-om-vishnu-teja-263020248",
+      },
+      {
+        name: "Prathmesh Jankar",
+        position: "Chassis",
+        photo: "prathmesh-jankar.webp",
+        linkedin: "https://www.linkedin.com/in/prathmesh-jankar-b3181a15a",
+      },
+      {
+        name: "Tiss Mol Boby",
+        position: "Powertrain",
+        photo: "tiss-mol-boby.webp",
+        linkedin: "https://www.linkedin.com/in/tissboby",
+      },
+      {
+        name: "Koyyana Hitesh",
+        position: "Brakes & Safety",
+        photo: "koyyana-hitesh.webp",
+        linkedin: "https://www.linkedin.com/in/koyyana-hitesh-197a96222",
+      },
+      {
+        name: "Shubham Kumar",
+        position: "Brakes & Safety",
+        photo: "shubham-kumar.webp",
+        linkedin: "https://www.linkedin.com/in/shubham-kumar-67823822a",
+      },
+      {
+        name: "Pranav Menon K",
+        position: "Chassis",
+        photo: "pranav-menon-k.webp",
+        linkedin: "https://www.linkedin.com/in/pranav-menon-k-347400185",
+      },
+      {
+        name: "Sri Hary",
+        position: "Chassis",
+        photo: "sri-hary.webp",
+        linkedin: "https://www.linkedin.com/in/sri-hary-660101278",
+      },
+      {
+        name: "Vishvaa Julius",
+        position: "Chassis",
+        photo: "vishvaa-julius.webp",
+        linkedin: "https://www.linkedin.com/in/vishvaajulius",
+      },
+      {
+        name: "Ajmal Ameen S.",
+        position: "Powertrain",
+        photo: "ajmal-ameen-s.webp",
+        linkedin: "https://www.linkedin.com/in/ajmal-ameen-882614264",
+      },
+    ],
+  },
+  {
+    id: "2026",
+    title: "Batch of 2026",
+    label: "B22",
+    members: [
+      {
+        name: "Thejas P Nambiar",
+        position: "Chassis",
+        photo: "thejas-p-nambiar.webp",
+        linkedin: "https://www.linkedin.com/in/thejas-p-nambiar-78721a256",
+      },
+      {
+        name: "Anantha Krishnan",
+        position: "Powertrain",
+        photo: "anantha-krishnan.webp",
+        linkedin: "https://www.linkedin.com/in/a-anantha-krishnan-234385257",
+      },
+      {
+        name: "Niranjan P",
+        position: "Chassis",
+        photo: "niranjan-p.webp",
+        linkedin: "https://www.linkedin.com/in/nrjnitc",
+      },
+      {
+        name: "Abhinav Shibu",
+        position: "Powertrain",
+        photo: "abhinav-shibu.webp",
+        linkedin: "https://www.linkedin.com/in/abhinav-shibu-29b6621ba",
+      },
+      {
+        name: "Asish",
+        position: "Brakes & Safety",
+        photo: "asish.webp",
+        linkedin: "https://www.linkedin.com/in/asish-konduri-6513a0288",
+      },
+      {
+        name: "Ganesh",
+        position: "Suspension",
+        photo: "ganesh.webp",
+      },
+      {
+        name: "Aaron Thomas Babu",
+        position: "Brakes & Safety",
+        photo: "aaron-thomas-babu.webp",
+        linkedin: "https://www.linkedin.com/in/aaron-thomas-babu-75206821b",
+      },
+      {
+        name: "Sujinbose",
+        position: "Chassis",
+        photo: "sujinbose.webp",
+        linkedin: "https://www.linkedin.com/in/sujinbose-kt",
+      },
+      {
+        name: "Dogga Raghava",
+        position: "Suspension",
+        photo: "dogga-raghava.webp",
+        linkedin: "https://www.linkedin.com/in/raghava-dogga-348104286",
+      },
+      {
+        name: "Jayadev D J",
+        position: "Suspension",
+        photo: "jayadev-d-j.webp",
+        linkedin: "https://www.linkedin.com/in/jayadev-d-j-52b890281",
+      },
+      {
+        name: "Reuben Shibu",
+        position: "Chassis",
+        photo: "reuben-shibu.webp",
+        linkedin: "https://www.linkedin.com/in/reubenshibu",
+      },
+      {
+        name: "Pranav Bala T",
+        position: "Suspension",
+        photo: "pranav-bala-t.webp",
+      },
+      {
+        name: "Venkata Gayathri P",
+        position: "Suspension",
+        photo: "venkata-gayathri-p.webp",
+        linkedin: "https://www.linkedin.com/in/paluvai-venkata-gayathri-660a56287",
+      },
+      {
+        name: "Aadinath Nishid",
+        position: "Chassis",
+        photo: "aadinath-nishid.webp",
+        linkedin: "https://www.linkedin.com/in/aadinath-nishid-7638b930b",
+      },
+      {
+        name: "Nishanth M Nair",
+        position: "Suspension",
+        photo: "nishanth-m-nair.webp",
+        linkedin: "https://www.linkedin.com/in/nishanth-manoj-88a50321b",
+      },
+      {
+        name: "P. Ram Rishik",
+        position: "Suspension",
+        photo: "p-ram-rishik.webp",
+        linkedin: "https://www.linkedin.com/in/ram-rishik-1b3516252",
+      },
+      {
+        name: "Aryan Kashyap",
+        position: "Suspension",
+        photo: "aryan-kashyap.webp",
+        linkedin: "https://www.linkedin.com/in/aryan-kashyap-a69623292",
+      },
+      {
+        name: "Rithish G",
+        position: "Chassis",
+        photo: "2026-rithish-g.webp",
+        linkedin: "https://www.linkedin.com/in/rithish2004g",
+      },
+      {
+        name: "Malavika Mohan",
+        position: "Brakes & Safety",
+        photo: "malavika-mohan.webp",
+        linkedin: "https://www.linkedin.com/in/malavika-mohan-14619b26b",
+      },
+      {
+        name: "Christopher David Thumado",
+        position: "Chassis",
+        photo: "christopher-david-thumado.webp",
+        linkedin: "https://www.linkedin.com/in/christopher-thumado-b77232276",
+      },
+      {
+        name: "Naahil Bin Niyas",
+        position: "Brakes & Safety",
+        photo: "naahil-bin-niyas.webp",
+        linkedin: "https://www.linkedin.com/in/naahil-bin-niyas-254114256",
+      },
+      {
+        name: "Lakshyya J",
+        position: "Suspension",
+        photo: "lakshyya-j.webp",
+        linkedin: "https://www.linkedin.com/in/lakshyya-junapudi-58a988283",
+      },
+      {
+        name: "Ritwij Das",
+        position: "Suspension",
+        photo: "ritwij-das.webp",
+        linkedin: "https://www.linkedin.com/in/ritwij-das-12a187293",
+      },
+      {
+        name: "Navaneeth Krishna",
+        position: "Brakes & Safety",
+        photo: "navaneeth-krishna.webp",
+        linkedin: "https://www.linkedin.com/in/navaneethkrishna0101",
+      },
+      {
+        name: "Dron Prasad",
+        position: "Suspension",
+        photo: "dron-prasad.webp",
+        linkedin: "https://www.linkedin.com/in/dron-prasad-1090862a6",
+      },
+      {
+        name: "Ankit",
+        position: "Brakes & Safety",
+        photo: "ankit.webp",
+        linkedin: "https://www.linkedin.com/in/ankit-a8418529a",
+      },
+      {
+        name: "Sourabh",
+        position: "Powertrain",
+        photo: "sourabh.webp",
+        linkedin: "https://www.linkedin.com/in/sourabh-d-b-a66bba2a8",
+      },
+      {
+        name: "Athul Krishna K V",
+        position: "Chassis",
+        photo: "athul-krishna-k-v.webp",
+        linkedin: "https://www.linkedin.com/in/athul-krishna-7a262330b",
+      },
+      {
+        name: "Prathyush A S",
+        position: "Chassis",
+        photo: "prathyush-a-s.webp",
+        linkedin: "https://www.linkedin.com/in/prathyush-a-s-703888250",
+      },
+      {
+        name: "Govind N",
+        position: "Suspension",
+        photo: "govind-n.webp",
+        linkedin: "https://www.linkedin.com/in/govind-n-8a53a7282",
+      },
+      {
+        name: "Akshay Raj P",
+        position: "Powertrain",
+        photo: "akshay-raj-p.webp",
+        linkedin: "https://www.linkedin.com/in/akshay-raj-p-46aa60230",
+      },
+      {
+        name: "Neeraja G",
+        position: "Powertrain",
+        photo: "neeraja-g.webp",
+        linkedin: "https://www.linkedin.com/in/neeraja-g-84726b284",
+      },
+      {
+        name: "Edala Harshitha Satya",
+        position: "Suspension",
+        photo: "edala-harshitha-satya.webp",
+        linkedin: "https://www.linkedin.com/in/harshitha-edala-940817273",
+      },
+    ],
+  },
+  {
+    id: "2027",
+    title: "Batch of 2027",
+    label: "B23",
+    members: [
+      {
+        name: "Jeevanpranav K S",
+        position: "BAJA Engineer",
+        photo: "jeevanpranav-k-s.webp",
+      },
+      {
+        name: "Sujin Santhosh",
+        position: "Formula Student Engineer",
+        photo: "sujin-santhosh.webp",
+        linkedin: "https://www.linkedin.com/in/sujinsanthosh",
+      },
+      {
+        name: "V Durga Harshith Reddy",
+        position: "BAJA Engineer",
+        photo: "v-durga-harshith-reddy.webp",
+        linkedin: "https://www.linkedin.com/in/vallapureddy-durga-harshith-reddy-48198a343",
+      },
+      {
+        name: "Rithish G",
+        position: "BAJA Engineer",
+        photo: "2027-rithish-g.webp",
+        linkedin: "https://www.linkedin.com/in/rithish2004g",
+      },
+      {
+        name: "Abhiram M A",
+        position: "BAJA Engineer",
+        photo: "abhiram-m-a.webp",
+        linkedin: "https://www.linkedin.com/in/abhiram-m-a-05ab64245",
+      },
+      {
+        name: "Arpith A Kumar",
+        position: "Formula Student Engineer",
+        photo: "arpith-a-kumar.webp",
+        linkedin: "https://www.linkedin.com/in/arpith-anilkumar-926534283",
+      },
+      {
+        name: "Tejas Patil",
+        position: "Engineer",
+        photo: "tejas-patil.webp",
+        linkedin: "https://www.linkedin.com/in/tejas-patil-b683772a0",
+      },
+      {
+        name: "Rehan",
+        position: "Engineer",
+        photo: "rehan.webp",
+        linkedin: "https://www.linkedin.com/in/%D8%B1%DB%8C%D8%AD%D8%A7%D9%86",
+      },
+      {
+        name: "Mohamed Nabeel M",
+        position: "Formula Student Engineer",
+        photo: "mohamed-nabeel-m.webp",
+        linkedin: "https://www.linkedin.com/in/nabeel-mohamed-0285432a0",
+      },
+      {
+        name: "ARS NAVIN RASAR",
+        position: "BAJA Engineer",
+        photo: "ars-navin-rasar.webp",
+        linkedin: "https://www.linkedin.com/in/ars-navin-rasar-985694318",
+      },
+      {
+        name: "Nidhin Shareef",
+        position: "Formula Student Engineer",
+        photo: "nidhin-shareef.webp",
+        linkedin: "https://www.linkedin.com/in/nidhin-shareef-626436286",
+      },
+      {
+        name: "Tharani",
+        position: "Formula Student Engineer",
+        photo: "tharani.webp",
+        linkedin: "https://www.linkedin.com/in/tharani-m-049973289",
+      },
+      {
+        name: "Manu Karthik Rk",
+        position: "BAJA Engineer",
+        photo: "manu-karthik-rk.webp",
+        linkedin: "https://www.linkedin.com/in/manu-karthik-644020280",
+      },
+      {
+        name: "Kesav Madan",
+        position: "Formula Student Engineer",
+        photo: "kesav-madan.webp",
+        linkedin: "https://www.linkedin.com/in/kesav-madan-4310a236a",
+      },
+    ],
+  },
+  {
+    id: "2028",
+    title: "Batch of 2028",
+    label: "B24",
+    members: [
+      {
+        name: "Raahul Viswa",
+        position: "Formula Student Engineer",
+        photo: "raahul-viswa.webp",
+        linkedin: "https://www.linkedin.com/in/raahul-viswa-87729a272",
+      },
+      {
+        name: "Sabarinath",
+        position: "BAJA Engineer",
+        photo: "sabarinath.webp",
+        linkedin: "https://www.linkedin.com/in/sabarinath-e-8b3427323",
+      },
+      {
+        name: "Santhosh Kumar",
+        position: "BAJA Engineer",
+        photo: "santhosh-kumar.webp",
+        linkedin: "https://www.linkedin.com/in/santhosh-kumar-tanguturu-b9b3a7355",
+      },
+      {
+        name: "Yash Nikam",
+        position: "BAJA Engineer",
+        photo: "yash-nikam.webp",
+        linkedin: "https://www.linkedin.com/in/yash-nikam-935838326",
+      },
+      {
+        name: "Shyam Nandan T",
+        position: "Formula Student Engineer",
+        photo: "shyam-nandan-t.webp",
+        linkedin: "https://www.linkedin.com/in/shyam-nandan-t",
+      },
+      {
+        name: "Aflah MM",
+        position: "Formula Student Engineer",
+        photo: "aflah-mm.webp",
+        linkedin: "https://www.linkedin.com/in/aflah-mm-551283316",
+      },
+      {
+        name: "Hasheem C",
+        position: "Formula Student Engineer",
+        photo: "hasheem-c.webp",
+        linkedin: "https://www.linkedin.com/in/hasheem-c-941635384",
+      },
+      {
+        name: "Joe Simpson Kidangan",
+        position: "BAJA Engineer",
+        photo: "joe-simpson-kidangan.webp",
+        linkedin: "https://www.linkedin.com/in/joe-kidangan-6349b8323",
+      },
+      {
+        name: "Barathwaj S",
+        position: "Formula Student Engineer",
+        photo: "barathwaj-s.webp",
+        linkedin: "https://www.linkedin.com/in/barathwaj-sureshbabu-17a154319",
+      },
+      {
+        name: "Shrikumaran Murugesan",
+        position: "BAJA Engineer",
+        photo: "shrikumaran-murugesan.webp",
+        linkedin: "https://www.linkedin.com/in/shrikumaran-murugesan-1721a1326",
+      },
+      {
+        name: "Aadhitya Jaganath L",
+        position: "BAJA Engineer",
+        photo: "aadhitya-jaganath-l.webp",
+        linkedin: "https://www.linkedin.com/in/aadhitya-jaganath-l-300845315",
+      },
+      {
+        name: "Anagha S",
+        position: "Formula Student Engineer",
+        photo: "anagha-s.webp",
+        linkedin: "https://www.linkedin.com/in/anagha-s-569b55363",
+      },
+      {
+        name: "A.Chakradhar",
+        position: "Formula Student Engineer",
+        photo: "a-chakradhar.webp",
+        linkedin: "https://www.linkedin.com/in/chakradharallada",
+      },
+      {
+        name: "Krishnaprasad R",
+        position: "Formula Student Engineer",
+        photo: "krishnaprasad-r.webp",
+        linkedin: "https://www.linkedin.com/in/krishnaprasadrajeev",
+      },
+      {
+        name: "Puneeth D Shetty",
+        position: "BAJA Engineer",
+        photo: "puneeth-d-shetty.webp",
+        linkedin: "https://www.linkedin.com/in/puneethds",
+      },
+      {
+        name: "A Ganesh",
+        position: "BAJA Engineer",
+        photo: "a-ganesh.webp",
+        linkedin: "https://www.linkedin.com/in/ganesh-a-62436332b",
+      },
+      {
+        name: "Abu Muhammed",
+        position: "Formula Student Engineer",
+        photo: "abu-muhammed.webp",
+        linkedin: "https://www.linkedin.com/in/abu-muhammed-9a83502b2",
+      },
+      {
+        name: "MUHAMMED FADHIL B P",
+        position: "Formula Student Engineer",
+        photo: "muhammed-fadhil-b-p.webp",
+        linkedin: "https://www.linkedin.com/in/muhammed-fadhil-bp-5521b9322",
+      },
+      {
+        name: "K.Chuneeth Sahu",
+        position: "Formula Student Engineer",
+        photo: "k-chuneeth-sahu.webp",
+        linkedin: "https://www.linkedin.com/in/kadambala-chuneeth-sahu-a72982322",
+      },
+      {
+        name: "RISHIKA S RAMAKRISHNAN",
+        position: "BAJA Engineer",
+        photo: "rishika-s-ramakrishnan.webp",
+        linkedin: "https://www.linkedin.com/in/rishika-s-ramakrishnan-342324375",
+      },
+      {
+        name: "Chinta Sri Vishnavi",
+        position: "BAJA Engineer",
+        photo: "chinta-sri-vishnavi.webp",
+        linkedin: "https://www.linkedin.com/in/chinta-sri-vishnavi-39176b384",
+      },
+      {
+        name: "Abhinav P S",
+        position: "Formula Student Engineer",
+        photo: "abhinav-p-s.webp",
+        linkedin: "https://www.linkedin.com/in/abhinav-p-s-6711a1369",
+      },
+      {
+        name: "Thasni Jafar S",
+        position: "Formula Student Engineer",
+        photo: "thasni-jafar-s.webp",
+        linkedin: "https://www.linkedin.com/in/thasni-jafar-008310377",
+      },
+      {
+        name: "Kanikavisalatchi K",
+        position: "Formula Student Engineer",
+        photo: "kanikavisalatchi-k.webp",
+        linkedin: "https://www.linkedin.com/in/kanikavisalatchi-k",
+      },
+      {
+        name: "Vankayala Sanjeev",
+        position: "BAJA Engineer",
+        photo: "vankayala-sanjeev.webp",
+        linkedin: "https://www.linkedin.com/in/vankayala-sanjeev-4b27a8384",
+      },
+      {
+        name: "Tirumalasetti Parnika Srija",
+        position: "BAJA Engineer",
+        photo: "tirumalasetti-parnika-srija.webp",
+        linkedin: "https://www.linkedin.com/in/parnika-srija-tirumalasetti-6971a5208",
+      },
+      {
+        name: "Ganga Suresh",
+        position: "BAJA Engineer",
+        photo: "ganga-suresh.webp",
+        linkedin: "https://www.linkedin.com/in/ganga-suresh-826673331",
+      },
+      {
+        name: "Hashir Av",
+        position: "BAJA Engineer",
+        photo: "hashir-av.webp",
+        linkedin: "https://www.linkedin.com/in/hashir-av-705357384",
+      },
+      {
+        name: "A Penchala Prasad",
+        position: "BAJA Engineer",
+        photo: "a-penchala-prasad.webp",
+        linkedin: "https://www.linkedin.com/in/annam-penchala-prasad",
+      },
+      {
+        name: "Dimel Tom Saju",
+        position: "Formula Student Engineer",
+        photo: "dimel-tom-saju.webp",
+        linkedin: "https://www.linkedin.com/in/dimel-tom-saju-004581323",
+      },
+      {
+        name: "Dhananjay Warriar",
+        position: "BAJA Engineer",
+        photo: "dhananjay-warriar.webp",
+        linkedin: "https://www.linkedin.com/in/dhananjay-warriar-280978346",
+      },
+    ],
+  },
+  {
+    id: "2029",
+    title: "Batch of 2029",
+    label: "B25",
+    members: [],
+  },
+];
