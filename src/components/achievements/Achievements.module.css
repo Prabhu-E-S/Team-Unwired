@@ -47,6 +47,7 @@
 }
 
 .controls { display: flex; gap: 5px; align-items: center; }
+.intro a, .controls button { font-family: var(--font-jersey); font-weight: 400; }
 .direction { display: none; }
 
 .count {
@@ -56,7 +57,7 @@
   border-inline-start: 2px solid var(--garage-red);
   background: #151613;
   color: #e3dfd5;
-  font: 700 12px/1.2 var(--garage-mono);
+  font: 400 12px/1.2 var(--font-jersey);
   white-space: nowrap;
 }
 
@@ -107,6 +108,7 @@
 }
 
 .photo img, .detailPhoto img { object-fit: cover; }
+.photo img[data-team-logo], .detailPhoto img[data-team-logo] { object-fit: contain; padding: 8% 20%; }
 .photo img { transition: transform 480ms var(--garage-ease); }
 
 .year {
@@ -133,7 +135,7 @@
 
 .event {
   color: #51524d;
-  font: 700 11px/1.4 var(--garage-mono);
+  font: 400 11px/1.4 var(--font-jersey);
   letter-spacing: .07em;
   text-transform: uppercase;
 }

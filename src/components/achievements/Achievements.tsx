@@ -4,29 +4,61 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import GarageIcon from "@/components/motorsport/GarageIcon";
 import garage from "@/components/motorsport/Garage.module.css";
-import AchievementDialog, { type CardCenter } from "./AchievementDialog";
+import AchievementDialog, { type Achievement } from "./AchievementDialog";
 import styles from "./Achievements.module.css";
 
 const archiveUrl = "https://teamunwired.in/projects";
-const milestones = [
+const fkdc = {
+  year: "2026",
+  event: "FKDC · Formula Kart Design Challenge",
+};
+
+const gkdc = {
+  year: "2026",
+  event: "GKDC · Go Kart Design Challenge",
+  photo: "/assets/achievements/kart-2026.jpg",
+  alt: "Team Unwired’s kart on the starting grid at Kari Motor Speedway",
+};
+
+const milestones: readonly Achievement[] = [
   {
-    year: "2026", event: "Go-Kart Design Challenge", title: "Judges’ Choice Award",
-    photo: "kart-2026.jpg", alt: "Team Unwired’s kart on the starting grid at Kari Motor Speedway",
-    story: "The judges named Team Unwired Best Team at Kari Motor Speedway. The kart also placed third nationally for cost effectiveness and manufacturing quality, and seventh in the final endurance race.",
+    ...fkdc,
+    title: "AIR 2 in Cost Report",
+    photo: "/assets/fkdc-2.jpeg",
+    alt: "Team Unwired’s purple and black electric kart in the paddock",
+    story: "Team Unwired earned All India Rank 2 in the Cost Report across the combined EV and CV categories.",
+  },
+  {
+    ...fkdc,
+    title: "AIR 10 (EV Category)",
+    photo: "/assets/fkdc.jpeg",
+    photoPosition: "50% 79%",
+    alt: "Team Unwired’s purple electric kart and driver at FKDC",
+    story: "Team Unwired placed tenth overall in the EV category at the Formula Kart Design Challenge.",
+  },
+  {
+    ...gkdc,
+    title: "AIR 15 Overall (EV Category)",
+    story: "Team Unwired was nominated for Best Team (Judges’ Choice). A Team Unwired member won Best Female Participant.",
+  },
+  {
+    ...gkdc,
+    title: "P7 in Endurance",
+    story: "Team Unwired finished seventh in the final endurance race at Kari Motor Speedway.",
   },
   {
     year: "2025", event: "SUPRA SAEINDIA", title: "First among Kerala teams",
-    photo: "supra-2025.jpg", alt: "The team’s black Formula Student car in the pit garage",
+    photo: "/assets/achievements/supra-2025.jpg", alt: "The team’s black Formula Student car in the pit garage",
     story: "A student-built car powered by a Royal Enfield 350 engine carried NIT Calicut to 12th overall and seventh in endurance. It was the highest-placed entry from Kerala.",
   },
   {
     year: "2023", event: "SUPRA SAE India", title: "Seventh in design",
-    photo: "senna-2023.jpg", alt: "Students gathered around Senna, the team’s 2023 Formula Student car",
+    photo: "/assets/achievements/senna-2023.jpg", alt: "Students gathered around Senna, the team’s 2023 Formula Student car",
     story: "Senna combined a Dominar 400 engine with front pull-rod and rear push-rod suspension. The car earned seventh in design, tenth in acceleration and 27th overall.",
   },
   {
     year: "2012", event: "BAJA SAE India", title: "Third-fastest hill climb",
-    photo: "baja-2012.jpg", alt: "The Unwind 2.0 buggy kicking up dust on the off-road course",
+    photo: "/assets/achievements/baja-2012.jpg", alt: "The Unwind 2.0 buggy kicking up dust on the off-road course",
     story: "Unwind 2.0 climbed to third in the hill climb and eighth in acceleration. The team finished 16th overall in a field of 246.",
   },
 ];
@@ -36,7 +68,7 @@ export default function Achievements({ id }: { id: string }) {
   const dialogTrigger = useRef<HTMLButtonElement>(null);
   const requested = useRef<number | null>(null);
   const [active, setActive] = useState(0);
-  const [opened, setOpened] = useState<{ index: number; origin: CardCenter | null } | null>(null);
+  const [opened, setOpened] = useState<number | null>(null);
 
   function scrollToCard(index: number) {
     const list = rail.current;
@@ -112,18 +144,17 @@ export default function Achievements({ id }: { id: string }) {
         }}
       >
         {milestones.map((milestone, index) => (
-          <li key={milestone.year} className={styles.item}>
+          <li key={`${milestone.year}-${milestone.event}-${milestone.title}`} className={styles.item}>
             <button type="button" className={styles.card} aria-haspopup="dialog"
               aria-label={`${milestone.year}: ${milestone.title}. Read achievement.`}
               onClick={(event) => {
                 dialogTrigger.current = event.currentTarget;
-                const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
-                const origin = event.detail > 0 ? { x: left + width / 2, y: top + height / 2 } : null;
-                setOpened({ index, origin });
+                setOpened(index);
               }}>
               <span className={styles.plate}>
                 <span className={styles.photo}>
-                  <Image src={`/assets/achievements/${milestone.photo}`} alt={milestone.alt} fill sizes="(max-width: 900px) 88vw, 40vw" />
+                  <Image src={milestone.photo ?? "/assets/logo1.png"} style={{ objectPosition: milestone.photoPosition }}
+                    alt={milestone.alt ?? ""} data-team-logo={!milestone.photo || undefined} fill sizes="(max-width: 900px) 88vw, 40vw" />
                   <span className={styles.year}>{milestone.year}</span>
                 </span>
                 <span className={styles.caption}>
@@ -137,8 +168,8 @@ export default function Achievements({ id }: { id: string }) {
         ))}
       </ul>
 
-      {opened && (
-        <AchievementDialog id={id} achievement={milestones[opened.index]} openingOrigin={opened.origin}
+      {opened !== null && (
+        <AchievementDialog id={id} achievement={milestones[opened]}
           onDismiss={() => {
             setOpened(null);
             dialogTrigger.current?.focus({ preventScroll: true });

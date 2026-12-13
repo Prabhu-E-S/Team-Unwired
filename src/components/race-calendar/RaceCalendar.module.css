@@ -74,7 +74,8 @@
   border-left: 3px solid var(--garage-red);
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
   background: #181916;
-  font-family: var(--garage-mono);
+  font-family: var(--font-jersey);
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
   text-transform: uppercase;
 }
@@ -82,7 +83,6 @@
 .clockLabel {
   color: var(--garage-muted);
   font-size: clamp(9px, .76cqw, 12px);
-  font-weight: 600;
   letter-spacing: .07em;
 }
 
@@ -101,6 +101,7 @@
 
 .clockEvent {
   font-size: clamp(13px, 1.05cqw, 18px);
+  font-weight: inherit;
   line-height: 1.15;
 }
 
@@ -117,6 +118,7 @@
 .clockDays b {
   color: var(--garage-metal);
   font-size: 15px;
+  font-weight: inherit;
 }
 
 .carousel {
@@ -191,8 +193,9 @@
 }
 
 .captionLine {
+  font-family: var(--font-jersey);
   font-size: var(--caption-font-size);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.12;
   letter-spacing: -.025em;
   overflow-wrap: anywhere;
@@ -200,7 +203,6 @@
 
 .captionDate {
   font-size: calc(.7 * var(--caption-font-size));
-  font-weight: 100;
 }
 
 .plate {
@@ -209,7 +211,7 @@
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
   background: #32332e;
   color: var(--garage-metal);
-  font: 750 clamp(9px, .8cqw, 14px)/1 var(--garage-mono);
+  font: 400 clamp(9px, .8cqw, 14px)/1 var(--font-jersey);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -234,12 +236,25 @@
   height: calc(.65 * var(--drawing-height));
 }
 
-.car {
-  width: 100%;
-  height: 100%;
+.photo {
+  position: relative;
   min-height: 0;
-  object-fit: contain;
-  opacity: .7;
+  overflow: hidden;
+  container-type: size;
+}
+
+.photoFrame { position: absolute; inset: 0; }
+
+.photoFrame[data-rotate] {
+  inset: 50% auto auto 50%;
+  width: 100cqh;
+  height: 100cqw;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.car {
+  object-fit: cover;
+  opacity: .85;
   transition: transform 320ms var(--garage-ease), opacity 250ms;
 }
 
@@ -264,6 +279,7 @@
 }
 
 .controls { display: flex; gap: 5px; }
+.actions .discover, .controls button { font-family: var(--font-jersey); font-weight: 400; }
 .direction { display: none; }
 .playback[data-paused="true"] { color: var(--garage-red); }
 
@@ -294,7 +310,7 @@
 
 @media (hover: hover) {
   .card:hover .cardFace { --edge: var(--garage-red); }
-  .card:hover .car { transform: translateX(2%); opacity: 1; }
+  .card:hover .car { transform: scale(1.025); opacity: 1; }
 }
 
 @media (max-width: 900px) {

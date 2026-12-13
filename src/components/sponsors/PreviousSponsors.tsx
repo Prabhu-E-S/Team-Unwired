@@ -16,6 +16,9 @@ const sponsors = [
   { src: "sp12.png", alt: "NIT Calicut Alumni Association" },
   { src: "sp11.png", alt: "RS" },
   { src: "sp21.png", alt: "ONGC" },
+  { src: "eroots-technologies.jpg", alt: "Eroots Technologies", crop: true },
+  { src: "driver-logistics.png", alt: "Driver Logistics" },
+  { src: "ansys.jpg", alt: "Ansys", dark: true },
 ];
 
 export default function PreviousSponsors({ id }: { id: string }) {
@@ -30,10 +33,11 @@ export default function PreviousSponsors({ id }: { id: string }) {
           <Image src="/assets/motorsport/sponsor-racing-line.svg" width={352} height={36} alt="" className={styles.racingLine} />
         </header>
         <ul className={styles.board}>
-          {sponsors.map(({ src, alt, dark }) => (
+          {sponsors.map(({ src, alt, dark, crop }) => (
             <li key={src} className={styles.plate} data-dark={dark || undefined}>
               <span className={styles.logo}>
-                <Image fill src={`/assets/${src}`} alt={alt} sizes="(max-width: 599px) 42vw, (max-width: 1000px) 29vw, (max-width: 1450px) 21vw, 305px" />
+                <Image fill src={`/assets/${src}`} alt={alt} className={crop ? styles.croppedLogo : undefined}
+                  sizes="(max-width: 599px) 130px, 245px" />
               </span>
             </li>
           ))}

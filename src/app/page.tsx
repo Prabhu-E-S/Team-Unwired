@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import RaceCalendar from "@/components/race-calendar/RaceCalendar";
@@ -23,7 +24,7 @@ function Layer({ src, box, alt = "", className = "" }: { src: string; box: Box; 
 function Nav({ mobile = false }: { mobile?: boolean }) {
   const links = [
     ["Home", "home"], ["About", "about"], ["Projects", "projects"],
-    ["Gallery", "gallery"], ["Team", "about"], ["Sponsors", "sponsors"], ["Contacts", "contacts"],
+    ["Gallery", "gallery"], ["Team", "/team"], ["Sponsors", "sponsors"], ["Contacts", "contacts"],
   ];
 
   const goTo = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -42,6 +43,7 @@ function Nav({ mobile = false }: { mobile?: boolean }) {
 
   return <nav aria-label="Main navigation" className={mobile ? "mobile-nav" : "desktop-nav"}>
     {links.map(([label, id]) => {
+      if (id === "/team") return <Link href={id} key={label}>{label}</Link>;
       const target = mobile ? `mobile-${id}` : id;
       return <a href={`#${target}`} key={label} onClick={(event) => goTo(event, target)}>{label}</a>;
     })}
