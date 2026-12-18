@@ -13,12 +13,26 @@ import SponsorContact from "@/components/sponsors/SponsorContact";
 import SiteFooter from "@/components/footer/SiteFooter";
 
 const asset = (name: string) => `/assets/${name}`;
+const LANDING_VIDEO_URL = "https://landingvideocdn.elanprabhu009.workers.dev/landing.mp4";
 const NEXT_SECTION_SCROLL_DURATION = 1; // seconds
 
 type Box = { x: number; y: number; w: number; h: number; opacity?: number; radius?: number; fit?: "cover" | "contain" };
 
 function Layer({ src, box, alt = "", className = "" }: { src: string; box: Box; alt?: string; className?: string }) {
   return <img src={asset(src)} alt={alt} className={`absolute ${className}`} style={{ left: box.x, top: box.y, width: box.w, height: box.h, opacity: box.opacity, borderRadius: box.radius, objectFit: box.fit ?? "cover" }} />;
+}
+
+function LandingVideo() {
+  const [failed, setFailed] = useState(false);
+  const configured = !LANDING_VIDEO_URL.includes("YOUR-ACTUAL-CLOUDFLARE-PROJECT");
+
+  return <div className="landing-video" aria-hidden="true">
+    {configured && !failed && <video
+      src={LANDING_VIDEO_URL}
+      autoPlay muted loop playsInline preload="metadata"
+      onError={() => setFailed(true)}
+    />}
+  </div>;
 }
 
 function Nav({ mobile = false }: { mobile?: boolean }) {
@@ -63,11 +77,6 @@ function DesktopPage() {
   return <div className="desktop-page">
     <div className="desktop-hero">
       <section id="home" className="hero-art" style={{ transform: `scale(${heroScale})` }} aria-label="Team Unwired" data-landing-hero>
-        <div className="absolute inset-0 bg-[#070707]" />
-        <Layer src="grid.png" box={{ x: 0, y: -23, w: 1439, h: 899, opacity: 0.63 }} />
-        <div className="absolute inset-0 bg-black/20" />
-        <Layer src="fscar.png" box={{ x: -56, y: 134, w: 1160, h: 863, opacity: 0.65, radius: 119 }} className="rotate-[2.36deg]" alt="Team Unwired formula style race car" />
-        <Layer src="bajacar.png" box={{ x: 917, y: -325, w: 668, h: 1187, opacity: 0.71 }} alt="Team Unwired off road race car" />
         <Layer src="gemini-generated-image-y1-m8-pgy1-m8-pgy1-m81.png" box={{ x: -18, y: 231, w: 783, h: 193, opacity: 0.42 }} alt="TEAM" />
         <Layer src="gemini-generated-image-bogtqzbogtqzbogt1.png" box={{ x: 438, y: 378, w: 922, h: 226 }} alt="UNWIRED" />
       </section>
@@ -90,10 +99,6 @@ function DesktopPage() {
 function MobilePage() {
   return <div className="mobile-page">
     <header id="mobile-home" className="mobile-hero" data-landing-hero>
-      <img src={asset("grid.png")} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" />
-      <img src={asset("fscar.png")} alt="Team Unwired race car" className="absolute bottom-0 left-[-30%] h-[68%] w-[115%] object-cover opacity-65" />
-      <img src={asset("bajacar.png")} alt="Team Unwired off road car" className="absolute right-[-29%] bottom-0 h-[90%] w-[70%] object-cover opacity-70" />
-      <div className="absolute inset-0 bg-black/25" />
       <img src={asset("logo1.png")} alt="Team Unwired logo" className="relative z-10 w-28" />
       <Nav mobile />
       <div className="absolute inset-x-0 bottom-[25%] z-10">
@@ -138,5 +143,5 @@ export default function Home() {
     window.addEventListener("wheel", onWheel, { passive: false });
     return () => window.removeEventListener("wheel", onWheel);
   }, []);
-  return <><DesktopPage /><MobilePage /></>;
+  return <div className="landing-page"><LandingVideo /><DesktopPage /><MobilePage /></div>;
 }
