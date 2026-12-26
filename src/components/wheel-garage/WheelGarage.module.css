@@ -125,6 +125,7 @@
   inset-inline-start: calc(var(--axle-x) - var(--wheel-size) / 2);
   width: var(--wheel-size);
   height: var(--wheel-size);
+  transform: rotate(var(--project-angle));
   transition: transform 570ms var(--garage-ease);
   pointer-events: none;
 }
@@ -293,6 +294,75 @@
 @media (max-width: 599px) {
   .panel:not([hidden]) { grid-template-columns: 1fr; padding: 5px; }
   .media { aspect-ratio: 1.4; }
+}
+
+@media (max-width: 699px) {
+  .frame { padding-block: 24px 28px; }
+  .stage {
+    --wheel-size: clamp(160px, 64vw, 300px);
+    --arc-size: calc(var(--wheel-size) + 14px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin: 8px 0 0;
+  }
+
+  .readout { order: 2; align-self: center; margin: 0; padding: 0; text-align: center; }
+  .readoutTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .hint { margin: 0; }
+  .hint span:first-child { display: none; }
+  .hint span:last-child { display: inline; }
+  .wheelBay { order: 1; min-height: calc(var(--wheel-size) + 18px); width: 100%; overflow: hidden; }
+  .dial { position: absolute; inset: 0; }
+  .wheelSurface {
+    top: 50%;
+    left: 0;
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+    transform: translate(-50%, -50%);
+    touch-action: none;
+  }
+  .wheel { inset-inline-start: 0; transform: rotate(calc(var(--project-angle) + var(--drag-angle, 0deg))); }
+  .wheelSurface[data-dragging="true"] .wheel { transition: none; }
+  .arcs { top: 50%; left: 0; transform: translate(-50%, -50%); }
+  .stops {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    right: var(--garage-gutter);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    transform: translateY(-50%);
+  }
+  .stopPosition { position: relative; inset: auto; transform: none; }
+  .stop {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    padding: 6px 22px 6px 10px;
+    transform: none;
+    border: 1px solid #39393b;
+    border-radius: 6px;
+    background: #1a1a1c;
+    font-size: clamp(11px, 3vw, 15px);
+    line-height: 1.2;
+    text-align: left;
+    white-space: normal;
+  }
+  .stop[aria-selected="true"] { border-color: var(--garage-red); background: #241b19; }
+  .stop::after { top: 50%; left: auto; right: 8px; transform: translateY(-50%); }
+  .panel:not([hidden]) { order: 0; grid-template-columns: 1fr; margin: 2px var(--garage-gutter) 0; padding: 5px; }
+  .media { aspect-ratio: 1.6; }
 }
 
 @media (max-width: 599px), (pointer: coarse) {

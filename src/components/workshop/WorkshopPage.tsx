@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import SiteNav from "@/components/site-nav/SiteNav";
 import styles from "./WorkshopPage.module.css";
 
 export default function WorkshopPage({ children }: { children: ReactNode }) {
@@ -17,7 +18,10 @@ export default function WorkshopPage({ children }: { children: ReactNode }) {
               Home
             </span>
           </Link>
-          <span className={styles.institute}>NIT Calicut</span>
+          <div className={styles.headerNav}>
+            <span className={styles.institute}>NIT Calicut</span>
+            <SiteNav />
+          </div>
         </div>
       </header>
       <div className={`${styles.wrap} ${styles.content}`}>{children}</div>

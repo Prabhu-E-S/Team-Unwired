@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import RaceCalendar from "@/components/race-calendar/RaceCalendar";
@@ -11,6 +10,7 @@ import WheelGarage from "@/components/wheel-garage/WheelGarage";
 import PreviousSponsors from "@/components/sponsors/PreviousSponsors";
 import SponsorContact from "@/components/sponsors/SponsorContact";
 import SiteFooter from "@/components/footer/SiteFooter";
+import SiteNav from "@/components/site-nav/SiteNav";
 
 const asset = (name: string) => `/assets/${name}`;
 const LANDING_VIDEO_URL = "https://landingvideocdn.elanprabhu009.workers.dev/landing.mp4";
@@ -35,33 +35,17 @@ function LandingVideo() {
   </div>;
 }
 
-function Nav({ mobile = false }: { mobile?: boolean }) {
-  const links = [
-    ["Home", "home"], ["About", "about"], ["Projects", "projects"],
-    ["Gallery", "/gallery"], ["Team", "/team"], ["Sponsors", "sponsors"], ["Contacts", "contacts"],
-  ];
-
-  const goTo = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    event.preventDefault();
-    const target = document.getElementById(id);
-    if (!target) return;
-    const y = target.getBoundingClientRect().top + window.scrollY;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.scrollTo(0, y);
-    } else {
-      gsap.registerPlugin(ScrollToPlugin);
-      gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 0.9, ease: "power2.inOut", overwrite: "auto" });
-    }
-    window.history.replaceState(null, "", `#${id}`);
-  };
-
-  return <nav aria-label="Main navigation" className={mobile ? "mobile-nav" : "desktop-nav"}>
-    {links.map(([label, id]) => {
-      if (id.startsWith("/")) return <Link href={id} key={label}>{label}</Link>;
-      const target = mobile ? `mobile-${id}` : id;
-      return <a href={`#${target}`} key={label} onClick={(event) => goTo(event, target)}>{label}</a>;
-    })}
-  </nav>;
+function navigateToSection(id: string, mobile = false) {
+  const target = document.getElementById(mobile ? `mobile-${id}` : id);
+  if (!target) return;
+  const y = target.getBoundingClientRect().top + window.scrollY;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.scrollTo(0, y);
+  } else {
+    gsap.registerPlugin(ScrollToPlugin);
+    gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 0.9, ease: "power2.inOut", overwrite: "auto" });
+  }
+  window.history.replaceState(null, "", `#${id}`);
 }
 
 function DesktopPage() {
@@ -82,7 +66,7 @@ function DesktopPage() {
       </section>
       <div className="hero-header">
         <img src={asset("logo1.png")} alt="Team Unwired logo" className="hero-logo" />
-        <Nav />
+        <SiteNav onSectionNavigate={(id) => navigateToSection(id)} />
       </div>
     </div>
     <main>
@@ -99,9 +83,11 @@ function DesktopPage() {
 function MobilePage() {
   return <div className="mobile-page">
     <header id="mobile-home" className="mobile-hero" data-landing-hero>
-      <img src={asset("logo1.png")} alt="Team Unwired logo" className="relative z-10 w-28" />
-      <Nav mobile />
-      <div className="absolute inset-x-0 bottom-[25%] z-10">
+      <div className="mobile-header">
+        <img src={asset("logo1.png")} alt="Team Unwired logo" className="mobile-logo" />
+        <SiteNav onSectionNavigate={(id) => navigateToSection(id, true)} />
+      </div>
+      <div className="absolute inset-x-0 top-1/2 z-10 -translate-y-1/2">
         <img src={asset("gemini-generated-image-y1-m8-pgy1-m8-pgy1-m81.png")} alt="TEAM" className="w-[72%] opacity-60" />
         <img src={asset("gemini-generated-image-bogtqzbogtqzbogt1.png")} alt="UNWIRED" className="ml-[18%] w-[81%]" />
       </div>
@@ -118,6 +104,13 @@ function MobilePage() {
 }
 
 export default function Home() {
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id && window.matchMedia("(max-width: 699px)").matches) {
+      document.getElementById(`mobile-${id}`)?.scrollIntoView();
+    }
+  }, []);
+
   useEffect(() => {
     let snapping = false;
     const onWheel = (event: WheelEvent) => {

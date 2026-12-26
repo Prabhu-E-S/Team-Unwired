@@ -31,33 +31,74 @@ const angles = [-50, 0, 50];
 const lastProject = projects.length - 1;
 const wheelThreshold = 36;
 const wheelQuietTime = 155;
+const autoAdvanceDelay = 2500;
 const photoSizes = "(max-width: 599px) 91vw, (max-width: 840px) 46vw, 32vw";
 
 export default function WheelGarage({ id }: { id: string }) {
-  const [{ active, previous }, setSelection] = useState({
+  const [{ active, previous, rotation, direction }, setSelection] = useState({
     active: 0,
     previous: null as number | null,
+    rotation: 0,
+    direction: "forward" as "forward" | "backward",
   });
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const current = useRef(0);
+  const section = useRef<HTMLElement>(null);
   const dial = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const tap = useRef<{ id: number; index: number; x: number; y: number } | null>(null);
 
-  const select = useCallback((target: number) => {
+  const select = useCallback((target: number, forward = false) => {
     const bounded = Math.max(0, Math.min(lastProject, target));
     const previous = current.current;
     if (bounded === previous) return;
 
     current.current = bounded;
     const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setSelection({
+    setSelection((selection) => ({
       active: bounded,
       previous: animate ? previous : null,
-    });
+      rotation: selection.rotation + (forward ? 1 : bounded - previous) * 60,
+      direction: forward || bounded > previous ? "forward" : "backward",
+    }));
   }, []);
 
+  useEffect(() => {
+    const element = section.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setReducedMotion(motion.matches);
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    updateMotion();
+    updateVisibility();
+    motion.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateVisibility);
+
+    const observer = element && "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting);
+    }, { threshold: 0.1 }) : null;
+    if (observer && element) observer.observe(element);
+    else setInView(true);
+
+    return () => {
+      observer?.disconnect();
+      motion.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
+
+  const autoPlaying = inView && pageVisible && !reducedMotion && !keyboardFocus;
+  useEffect(() => {
+    if (!autoPlaying) return;
+    const timer = window.setInterval(() => {
+      if (!drag.current) select((current.current + 1) % projects.length, true);
+    }, autoAdvanceDelay);
+    return () => window.clearInterval(timer);
+  }, [active, autoPlaying, select]);
+
   const outgoing = previous === null ? null : projects[previous];
-  const direction = previous === null ? undefined : active > previous ? "forward" : "backward";
 
   useEffect(() => {
     const surface = dial.current;
@@ -99,14 +140,16 @@ export default function WheelGarage({ id }: { id: string }) {
   }, [select]);
 
   return (
-    <section id={id} className={`${garage.theme} ${styles.section}`} aria-labelledby={`${id}-title`}>
+    <section ref={section} id={id} className={`${garage.theme} ${styles.section}`} aria-labelledby={`${id}-title`}
+      onFocusCapture={(event) => { if (event.target.matches(":focus-visible")) setKeyboardFocus(true); }}
+      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
       <div className={styles.frame}>
         <h2 id={`${id}-title`} className={styles.heading}>
           <span className={garage.livery} aria-hidden="true" />
           Active projects in our garage
         </h2>
         <div className={styles.stage}>
-          <div className={styles.readout} aria-live="polite">
+          <div className={styles.readout} aria-live={autoPlaying ? "off" : "polite"}>
             <p className={styles.readoutTitle}>{projects[active].name}</p>
             <p className={styles.hint} aria-hidden="true">
               <span>Scroll the wheel to switch</span>
@@ -124,18 +167,35 @@ export default function WheelGarage({ id }: { id: string }) {
                   drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
                   event.currentTarget.setPointerCapture(event.pointerId);
                 }}
-                onPointerCancel={() => { drag.current = null; }}
+                onPointerMove={(event) => {
+                  const start = drag.current;
+                  if (start?.id !== event.pointerId || event.pointerType !== "touch" || !window.matchMedia("(max-width: 699px)").matches) return;
+                  const x = event.clientX - start.x;
+                  const y = event.clientY - start.y;
+                  const movement = Math.abs(x) > Math.abs(y) ? x : y;
+                  event.currentTarget.dataset.dragging = "true";
+                  event.currentTarget.style.setProperty("--drag-angle", `${Math.max(-60, Math.min(60, -movement * .55))}deg`);
+                }}
+                onPointerCancel={(event) => {
+                  drag.current = null;
+                  delete event.currentTarget.dataset.dragging;
+                  event.currentTarget.style.removeProperty("--drag-angle");
+                }}
                 onPointerUp={(event) => {
                   const start = drag.current;
                   if (start?.id !== event.pointerId) return;
                   drag.current = null;
                   const x = event.clientX - start.x;
                   const y = event.clientY - start.y;
-                  if (Math.abs(x) >= wheelThreshold && Math.abs(x) > Math.abs(y)) {
-                    select(current.current + (x < 0 ? 1 : -1));
+                  const mobileTouch = event.pointerType === "touch" && window.matchMedia("(max-width: 699px)").matches;
+                  const movement = mobileTouch && Math.abs(y) > Math.abs(x) ? y : x;
+                  if (Math.abs(movement) >= wheelThreshold && (mobileTouch || Math.abs(x) > Math.abs(y))) {
+                    select(current.current + (movement < 0 ? 1 : -1));
                   }
+                  delete event.currentTarget.dataset.dragging;
+                  event.currentTarget.style.removeProperty("--drag-angle");
                 }}>
-                <div className={styles.wheel} style={{ transform: `rotate(${active * 60}deg)` }}>
+                <div className={styles.wheel} style={{ "--project-angle": `${rotation}deg` } as CSSProperties}>
                   <Image src="/assets/motorsport/garage-dial-wheel.svg" alt="" width={512} height={512}
                     unoptimized draggable={false} />
                 </div>

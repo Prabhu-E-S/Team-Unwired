@@ -40,6 +40,13 @@
   background: rgb(18 17 16 / .52);
 }
 
+.headerNav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(12px, 2vw, 28px);
+}
+
 .home {
   display: flex;
   align-items: center;
@@ -87,6 +94,7 @@
 
 @media (max-width: 760px) {
   .home img { width: 78px; }
+  .institute { display: none; }
 }
 
 @media (max-width: 360px) {
