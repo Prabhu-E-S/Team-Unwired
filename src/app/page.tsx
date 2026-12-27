@@ -28,8 +28,8 @@ function LandingVideo() {
 
   return <div className="landing-video" aria-hidden="true">
     {configured && !failed && <video
-      src={LANDING_VIDEO_URL}
-      autoPlay muted loop playsInline preload="metadata"
+      src={process.env.NODE_ENV === "development" ? "/landing-faststart.mp4" : LANDING_VIDEO_URL}
+      autoPlay muted loop playsInline preload="auto"
       onError={() => setFailed(true)}
     />}
   </div>;
