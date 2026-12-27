@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import workshop from "@/components/workshop/WorkshopPage.module.css";
 import { teamBatches, type TeamBatch, type TeamMember } from "./roster";
 import styles from "./TeamDirectory.module.css";
 
@@ -176,9 +177,9 @@ export default function TeamDirectory() {
   }
 
   return (
-    <div className={`${styles.wrap} ${styles.directory}`}>
+    <>
       <div className={styles.intro}>
-        <h1 className={styles.title}>Team</h1>
+        <h1 className={workshop.title}>Team</h1>
         <form className={styles.search} role="search" aria-label="Find a team member"
           onSubmit={(event) => {
             event.preventDefault();
@@ -251,6 +252,6 @@ export default function TeamDirectory() {
           </div>
         )}
       </section>
-    </div>
+    </>
   );
 }

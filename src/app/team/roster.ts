@@ -616,6 +616,76 @@ export const teamBatches: readonly TeamBatch[] = [
     id: "2029",
     title: "Batch of 2029",
     label: "B25",
-    members: [],
+    members: [
+      {
+        name: "Prabhu E S",
+        position: "Web Developer",
+        photo: "b25-prabhu-e-s.webp",
+        linkedin: "https://www.linkedin.com/in/prabhues2007/",
+      },
+      {
+        name: "Kmsp Santhosh",
+        position: "BAJA Engineer",
+        photo: "b25-kmsp-santhosh.webp",
+        linkedin: "https://www.linkedin.com/in/sai-santhosh-1668003a8",
+      },
+      {
+        name: "Sreenesh Katikala Suresh",
+        position: "BAJA Engineer",
+        photo: "b25-sreenesh-katikala-suresh.webp",
+        linkedin: "https://www.linkedin.com/in/sreenesh-katikala-suresh-4573b437b",
+      },
+      {
+        name: "Chaitanya Kumar Soma",
+        position: "BAJA Engineer",
+        photo: "b25-chaitanya-kumar-soma.webp",
+        linkedin: "https://www.linkedin.com/in/chaitanya-kumar-soma-38a419338/",
+      },
+      {
+        name: "Nishad P",
+        position: "BAJA Engineer",
+        photo: "b25-nishad-p.webp",
+      },
+      {
+        name: "Albert Manuval",
+        position: "BAJA Engineer",
+        photo: "b25-albert-manuval.webp",
+        linkedin: "https://www.linkedin.com/in/albert-manuval-b2132937b",
+      },
+      {
+        name: "Koushik S C",
+        position: "BAJA Engineer",
+        photo: "b25-koushik-s-c.webp",
+        linkedin: "https://www.linkedin.com/in/koushik-chandrasekaran-99062a307",
+      },
+      {
+        name: "Rayan Ali Arinjal Karuvante Valappil",
+        position: "BAJA Engineer",
+        photo: "b25-rayan-ali-arinjal-karuvante-valappil.webp",
+      },
+      {
+        name: "Shindhuja",
+        position: "BAJA Engineer",
+        photo: "b25-shindhuja.webp",
+        linkedin: "https://www.linkedin.com/in/shindhuja-k-a537b636b",
+      },
+      {
+        name: "Meenakshi Kailas",
+        position: "BAJA Engineer",
+        photo: "b25-meenakshi-kailas.webp",
+      },
+      {
+        name: "Sujit Kumar S",
+        position: "BAJA Engineer",
+        photo: "b25-sujit-kumar-s.webp",
+        linkedin: "https://www.linkedin.com/in/sujit-kumar-s-b491a53b1",
+      },
+      {
+        name: "Abhiram Thorne",
+        position: "BAJA Engineer",
+        photo: "b25-abhiram-thorne.webp",
+        linkedin: "https://www.linkedin.com/in/thorne-abhiram-4b3ab740a",
+      },
+    ],
   },
 ];
