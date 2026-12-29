@@ -61,7 +61,7 @@ function DesktopPage() {
   return <div className="desktop-page">
     <div className="desktop-hero">
       <section id="home" className="hero-art" style={{ transform: `scale(${heroScale})` }} aria-label="Team Unwired" data-landing-hero>
-        <Layer src="gemini-generated-image-y1-m8-pgy1-m8-pgy1-m81.png" box={{ x: -18, y: 231, w: 783, h: 193, opacity: 0.42 }} alt="TEAM" />
+        <Layer src="team-wordmark-clean.png" box={{ x: -18, y: 231, w: 783, h: 193, opacity: 0.42 }} alt="TEAM" />
         <Layer src="gemini-generated-image-bogtqzbogtqzbogt1.png" box={{ x: 438, y: 378, w: 922, h: 226 }} alt="UNWIRED" />
       </section>
       <div className="hero-header">
@@ -88,7 +88,7 @@ function MobilePage() {
         <SiteNav onSectionNavigate={(id) => navigateToSection(id, true)} />
       </div>
       <div className="absolute inset-x-0 top-1/2 z-10 -translate-y-1/2">
-        <img src={asset("gemini-generated-image-y1-m8-pgy1-m8-pgy1-m81.png")} alt="TEAM" className="w-[72%] opacity-60" />
+        <img src={asset("team-wordmark-clean.png")} alt="TEAM" className="w-[72%] opacity-60" />
         <img src={asset("gemini-generated-image-bogtqzbogtqzbogt1.png")} alt="UNWIRED" className="ml-[18%] w-[81%]" />
       </div>
     </header>

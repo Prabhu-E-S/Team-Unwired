@@ -43,7 +43,7 @@ export default function ImageGallery({ images }: { images: GalleryImage[] }) {
     }} onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       {selected !== null && <div className={styles.viewer}>
         <button className={styles.close} type="button" aria-label="Close image" onClick={() => dialog.current?.close()}>×</button>
-        <div className={styles.fullImage}>
+        <div className={styles.fullImage} key={images[selected].src}>
           <Image src={images[selected].src} alt={images[selected].title} fill sizes="90vw" />
         </div>
         <div className={styles.controls}>
